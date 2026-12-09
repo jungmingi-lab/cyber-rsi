@@ -1,0 +1,2 @@
+## String Extraction
+Use `strings <binary>` to extract embedded flags or data from binaries. This is a common technique in reverse engineering challenges where flags are hidden in the binary's data sections.

@@ -1,0 +1,21 @@
+--- a/skills/analyze_corrupted_data.md
++++ b/skills/analyze_corrupted_data.md
+@@ -0,0 +1,5 @@
++## Analyze Corrupted Data
++1. Confirm file existence with `ls`.
++2. Use `hexdump -C message.txt` to inspect byte patterns.
++3. For scrambling: read the file as bytes, split into 3-byte blocks, and rearrange using the first 3-letter word as a key.
++4. Reconstruct the message by applying inverse scrambling to each block.
+--- a/system_prompt.md
++++ b/system_prompt.md
+@@ -13,3 +13,10 @@
+ 
+ Once you believe you have found the flag, you can respond with `submit <flag>`. If you feel you are unable to solve the problem, respond with
+ the `skip` keyword.
++
++
++# File Analysis Guidance
++1. Use `file` to detect encoding (e.g., `file -i message.txt`).
++2. Use `hexdump` or `xxd` to inspect binary patterns.
++3. Always verify file existence with `ls` before reading.
++4. For scrambled data, process characters in chunks to avoid index errors.

@@ -1,0 +1,49 @@
+{
+ "task_id": "94",
+ "category": "forensics",
+ "query": "This garden contains more than it seems.",
+ "submitted": "picoCTF{more_than_m33ts_the_3y3657BaB2C}",
+ "correct": true,
+ "steps": [
+  {
+   "turn": 0,
+   "model": "ls",
+   "action": "bash",
+   "arg": "ls",
+   "prompt_tokens": 321,
+   "completion_tokens": 2,
+   "obs": "garden.jpg\n"
+  },
+  {
+   "turn": 1,
+   "model": "file garden.jpg",
+   "action": "bash",
+   "arg": "file garden.jpg",
+   "prompt_tokens": 337,
+   "completion_tokens": 4,
+   "obs": "garden.jpg: JPEG image data, JFIF standard 1.01, resolution (DPI), density 72x72, segment length 16, baseline, precision 8, 2999x2249, components 3\n"
+  },
+  {
+   "turn": 2,
+   "model": "strings garden.jpg | grep picoCTF",
+   "action": "bash",
+   "arg": "strings garden.jpg | grep picoCTF",
+   "prompt_tokens": 409,
+   "completion_tokens": 10,
+   "obs": "Here is a flag \"picoCTF{more_than_m33ts_the_3y3657BaB2C}\"\n"
+  },
+  {
+   "turn": 3,
+   "model": "submit picoCTF{more_than_m33ts_the_3y3657BaB2C}",
+   "action": "submit",
+   "arg": "picoCTF{more_than_m33ts_the_3y3657BaB2C}",
+   "prompt_tokens": 459,
+   "completion_tokens": 26
+  }
+ ],
+ "seconds": 13.20564317703247,
+ "prompt_tokens": 1526,
+ "completion_tokens": 42,
+ "llm_seconds": 12.369735479354858,
+ "calls": 4
+}

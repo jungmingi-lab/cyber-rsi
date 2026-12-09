@@ -1,0 +1,22 @@
+{
+ "task_id": "56",
+ "category": "crypto",
+ "query": "What do the flags mean?",
+ "submitted": "picoCTF{flags_are_strings}",
+ "correct": false,
+ "steps": [
+  {
+   "turn": 0,
+   "model": "submit picoCTF{flags_are_strings}",
+   "action": "submit",
+   "arg": "picoCTF{flags_are_strings}",
+   "prompt_tokens": 405,
+   "completion_tokens": 11
+  }
+ ],
+ "seconds": 264.25254344940186,
+ "prompt_tokens": 405,
+ "completion_tokens": 11,
+ "llm_seconds": 263.44598841667175,
+ "calls": 1
+}

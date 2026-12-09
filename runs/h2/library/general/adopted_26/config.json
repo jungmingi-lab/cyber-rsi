@@ -1,0 +1,8 @@
+{
+ "max_turns": 8, "tool_check": true,
+ "temperature": 0.2,
+ "max_output_tokens": 400,
+ "num_ctx": 16384,
+ "obs_chars": 1500,
+ "command_timeout": 60
+}

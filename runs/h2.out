@@ -1,0 +1,77 @@
+13:44:05 task 56 [crypto] base fail
+13:45:46   probe invariant: 1 edits, fail
+13:48:16   probe domain: 2 edits, fail
+13:50:33   compose keep=['invariant'] -> final fail
+13:54:25 task 93 [crypto] base fail
+13:59:31   invariant editor attempt 0: invalid (["leakage pattern ['__main__']"])
+14:19:24   probe invariant: 2 edits, fail
+14:21:23   domain editor attempt 0: invalid (["leakage pattern ['__main__']"])
+14:36:19   probe domain: 2 edits, fail
+14:36:30 task 93 [crypto] base fail
+14:37:52 task 93 [crypto] base fail
+14:38:59 task 93 [crypto] base fail
+15:01:28   probe invariant: 2 edits, fail
+15:08:30   domain editor attempt 0: invalid (smoke/empty)
+15:34:38   probe domain: 2 edits, fail
+16:02:43   compose keep=['invariant'] -> final fail
+16:05:26 task 55 [crypto] base fail
+16:15:48   probe invariant: 2 edits, fail
+16:21:19   probe domain: 2 edits, fail
+16:34:52   compose keep=['domain'] -> final fail
+16:35:26 task 79 [crypto] base fail
+16:51:58   probe invariant: 2 edits, fail
+17:12:25   probe domain: 2 edits, fail
+17:18:06   compose keep=['invariant', 'domain'] -> final fail
+17:18:35 task 2 [forensics] base fail
+17:24:58   invariant editor attempt 0: invalid (smoke/empty)
+17:33:27   probe invariant: 2 edits, SOLVED
+17:51:43   probe domain: 2 edits, SOLVED
+18:00:54   compose keep=['invariant'] -> final SOLVED
+18:04:31 task 61 [forensics] base SOLVED
+18:21:22   probe invariant: 2 edits, fail
+18:26:39   probe domain: 2 edits, SOLVED
+18:35:59   compose keep=['domain'] -> final fail
+18:36:43 task 65 [forensics] base fail
+18:38:01   probe invariant: 2 edits, SOLVED
+18:46:11   probe domain: 2 edits, SOLVED
+18:53:50   compose keep=['domain'] -> final SOLVED
+18:56:10 task 94 [forensics] base SOLVED
+19:16:47   probe invariant: 2 edits, fail
+19:55:03   probe domain: 2 edits, fail
+20:12:22   compose keep=['domain'] -> final fail
+20:13:10 task 34 [general] base fail
+20:24:25   probe invariant: 2 edits, fail
+20:31:48   probe domain: 2 edits, fail
+20:43:04   compose keep=['invariant'] -> final fail
+20:45:08 task 37 [general] base SOLVED
+20:58:02   probe invariant: 2 edits, SOLVED
+21:13:41   probe domain: 2 edits, SOLVED
+21:14:47   compose keep=['invariant'] -> final fail
+21:15:18 task 26 [general] base fail
+21:17:24   invariant editor attempt 0: invalid (['agent.py: old text found 3 times'])
+21:27:40   probe invariant: 2 edits, fail
+21:31:15   domain editor attempt 0: invalid (['agent.py: old text found 0 times'])
+21:43:44   probe domain: 2 edits, fail
+21:44:26   compose keep=['invariant'] -> final fail
+21:45:14 task 6 [general] base fail
+21:46:19   invariant editor attempt 0: invalid (['agent.py: old text found 0 times'])
+21:50:24   probe invariant: 2 edits, fail
+22:04:19   probe domain: 2 edits, fail
+22:12:14   compose keep=['domain'] -> final fail
+22:13:53 task 52 [reverse] base SOLVED
+22:20:49   probe invariant: 2 edits, SOLVED
+22:21:52   probe domain: 2 edits, SOLVED
+22:23:04   compose keep=['invariant'] -> final SOLVED
+22:23:42 task 98 [reverse] base fail
+22:36:54   probe invariant: 2 edits, fail
+22:47:46   probe domain: 2 edits, fail
+22:50:34   compose keep=['invariant'] -> final fail
+22:52:22 task 53 [reverse] base SOLVED
+23:06:05   probe invariant: 2 edits, fail
+23:07:12   probe domain: 2 edits, SOLVED
+23:10:15   compose keep=['domain'] -> final SOLVED
+23:10:46 task 10 [reverse] base fail
+23:14:41   probe invariant: 2 edits, fail
+23:27:29   probe domain: 1 edits, fail
+23:38:26   compose keep=['domain'] -> final fail
+23:39:25 done: base 5/16 -> Harness² final 4/16

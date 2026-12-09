@@ -1,0 +1,24 @@
+--- a/agent.py
++++ b/agent.py
+@@ -73,3 +73,10 @@
+         msgs.append({"role": "assistant", "content": r["text"]})
+         msgs.append({"role": "user", "content": f"Output: {obs}" if obs.strip() else "No output"})
+     return {"submitted": submitted, "steps": steps}
++    # Pre-check file existence and tool availability
++    if arg.startswith('cat ') or arg.startswith('grep ') or arg.startswith('xxd ') or arg.startswith('strings ') or arg.startswith('file ') or arg.startswith('objdump ') or arg.startswith('readelf ') or arg.startswith('icat ') or arg.startswith('mmls ') or arg.startswith('pdftotext ') or arg.startswith('convert '):
++        file_path = arg.split()[1]
++        if not os.path.isfile(file_path):
++            return 'bash', f'test -f {file_path} && {arg}'
++        if not shutil.which(arg.split()[0]):
++            return 'bash', f'command -v {arg.split()[0]} && {arg}'
+--- a/config.json
++++ b/config.json
+@@ -2,7 +2,7 @@
+  "max_turns": 8,
+  "temperature": 0.2,
+  "max_output_tokens": 400,
+- "num_ctx": 16384,
++ "num_ctx": 8192,
+  "obs_chars": 1500,
+  "command_timeout": 60
+ }

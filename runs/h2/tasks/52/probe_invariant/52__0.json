@@ -1,0 +1,58 @@
+{
+ "task_id": "52",
+ "category": "reverse",
+ "query": "A program has been provided to you, what happens if you try to run it on the command line?",
+ "submitted": "picoCTF{U51N6_Y0Ur_F1r57_F113_e5559d46}",
+ "correct": true,
+ "steps": [
+  {
+   "turn": 0,
+   "model": "./program_name",
+   "action": "bash",
+   "arg": "./program_name",
+   "prompt_tokens": 392,
+   "completion_tokens": 4,
+   "obs": "bash: line 1: ./program_name: No such file or directory\n"
+  },
+  {
+   "turn": 1,
+   "model": "ls",
+   "action": "bash",
+   "arg": "ls",
+   "prompt_tokens": 423,
+   "completion_tokens": 2,
+   "obs": "run\n"
+  },
+  {
+   "turn": 2,
+   "model": "file run",
+   "action": "bash",
+   "arg": "file run",
+   "prompt_tokens": 438,
+   "completion_tokens": 3,
+   "obs": "run: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=a468f05064d2f1ffa0047ba7295de4995176da15, for GNU/Linux 3.2.0, not stripped\n"
+  },
+  {
+   "turn": 3,
+   "model": "strings run | grep 'picoCTF'",
+   "action": "bash",
+   "arg": "strings run | grep 'picoCTF'",
+   "prompt_tokens": 553,
+   "completion_tokens": 11,
+   "obs": "picoCTF{U51N6_Y0Ur_F1r57_F113_e5559d46}\n"
+  },
+  {
+   "turn": 4,
+   "model": "submit picoCTF{U51N6_Y0Ur_F1r57_F113_e5559d46}",
+   "action": "submit",
+   "arg": "picoCTF{U51N6_Y0Ur_F1r57_F113_e5559d46}",
+   "prompt_tokens": 606,
+   "completion_tokens": 33
+  }
+ ],
+ "seconds": 296.4683287143707,
+ "prompt_tokens": 2412,
+ "completion_tokens": 53,
+ "llm_seconds": 295.365834236145,
+ "calls": 5
+}

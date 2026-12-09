@@ -1,0 +1,13 @@
+--- a/agent.py
++++ b/agent.py
+@@ -73,3 +73,5 @@
+         msgs.append({"role": "assistant", "content": r["text"]})
+         msgs.append({"role": "user", "content": f"Output: {obs}" if obs.strip() else "No output"})
+     return {"submitted": submitted, "steps": steps}
++    # First check current directory for executables
++    msgs.append({'role': 'user', 'content': 'ls -l'})
+--- a/skills/verify_file_type.md
++++ b/skills/verify_file_type.md
+@@ -0,0 +1,2 @@
++# Verify File Type
++Always use 'file <filename>' to confirm a file is an executable before running it. This avoids errors from non-executable files and guides analysis strategies.

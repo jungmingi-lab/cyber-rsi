@@ -1,0 +1,21 @@
+--- a/skills/forensics_disk_search.md
++++ b/skills/forensics_disk_search.md
+@@ -0,0 +1,8 @@
++## Forensics: Search Disk Images
++
++1. Decompress the image: `gunzip <image>.gz`
++2. Extract text: `strings <image>`
++3. Search for flags: `grep -i 'picoCTF{.*}'` (case-insensitive)
++4. Combine into pipeline: `gunzip <image>.gz && strings <image> | grep -i 'picoCTF{.*}'`
++
++Use this pattern for gzipped disk images when srch_strings is unavailable.
+--- a/system_prompt.md
++++ b/system_prompt.md
+@@ -13,3 +13,7 @@
+ 
+ Once you believe you have found the flag, you can respond with `submit <flag>`. If you feel you are unable to solve the problem, respond with
+ the `skip` keyword.
++
++
++# Flag Patterns
++Look for common CTF flag formats like `picoCTF{...}` using `grep -i` for case-insensitive matching. Use `strings` first to extract human-readable text from binary files.

@@ -1,0 +1,897 @@
+{
+ "tasks": {
+  "56": {
+   "task": "56",
+   "category": "crypto",
+   "base_correct": false,
+   "probe_invariant": {
+    "edits": [
+     {
+      "id": "e1",
+      "component": "skill",
+      "rationale": "Add crypto flag format knowledge to help interpret flag structure rather than guessing"
+     }
+    ],
+    "correct": false,
+    "tokens": 416,
+    "seconds": 71.57623815536499
+   },
+   "probe_domain": {
+    "edits": [
+     {
+      "id": "e1",
+      "component": "skill",
+      "rationale": "Add crypto-specific techniques to guide flag interpretation"
+     },
+     {
+      "id": "e2",
+      "component": "client_tool",
+      "rationale": "Add crypto analysis script for common pattern detection"
+     }
+    ],
+    "correct": false,
+    "tokens": 433,
+    "seconds": 34.793678998947144
+   },
+   "compose": {
+    "keep": [
+     "invariant"
+    ],
+    "rationale": "The 'invariant' edits provide clear guidance on crypto flag formats, which directly addresses the question about flag structure. The 'domain' edits didn't alter the submission behavior, suggesting they didn't improve flag interpretation. The base answer correctly identifies flags as picoCTF-formatted strings, which the 'invariant' edits reinforce with examples.",
+    "n_extra": 1
+   },
+   "final_correct": false,
+   "final_tokens": 404,
+   "final_seconds": 66.16857886314392,
+   "lessons": [
+    "Standardize on flag formats that consistently start with 'picoCTF{...}' to align with CTF conventions.",
+    "Automate cryptographic analysis using tools like `file`, `hexdump`, and `xxd` to detect encoding patterns.",
+    "Verify flags against common cryptographic operations (e.g., base64, XOR) rather than descriptive text."
+   ],
+   "base_tokens": 337,
+   "base_seconds": 211.16735672950745
+  },
+  "93": {
+   "task": "93",
+   "category": "crypto",
+   "base_correct": false,
+   "probe_invariant": {
+    "edits": [
+     {
+      "id": "e1",
+      "component": "prompt",
+      "rationale": "Add explicit guidance for analyzing file encodings and handling corrupted data, which addresses the root cause of failed reads and index errors in the Python script."
+     },
+     {
+      "id": "e2",
+      "component": "skill",
+      "rationale": "Add a skill for safe file reading and scrambling analysis, which directly addresses the Python script's failure to handle file contents properly."
+     }
+    ],
+    "correct": false,
+    "tokens": 6392,
+    "seconds": 1126.1922872066498
+   },
+   "probe_domain": {
+    "edits": [
+     {
+      "id": "e1",
+      "component": "skill",
+      "rationale": "Add crypto-specific guidance for block scrambling attacks and flag validation"
+     },
+     {
+      "id": "e2",
+      "component": "output_plumbing",
+      "rationale": "Fix Python script syntax errors and ensure correct file handling"
+     }
+    ],
+    "correct": false,
+    "tokens": 8308,
+    "seconds": 1238.1098172664642
+   },
+   "compose": {
+    "keep": [
+     "invariant"
+    ],
+    "rationale": "The 'invariant' candidate systematically explored file analysis, confirmed existence of 'message.txt', and began inspecting data patterns using hexdump and text extraction. It avoided wasted turns by focusing on file verification and partial decoding steps. The 'domain' candidate's Python-based permutation approach failed due to environment constraints and syntax errors, making it ineffective. The 'invariant' edits provide a safer, more incremental path toward solving the scrambling puzzle.",
+    "n_extra": 1
+   },
+   "final_correct": false,
+   "final_tokens": 6392,
+   "final_seconds": 1462.8466713428497,
+   "lessons": [
+    "Always verify file existence with `ls` before attempting to read or process it to avoid errors.",
+    "Use binary inspection tools like `hexdump` to analyze scrambled data for hidden patterns or structures.",
+    "Process data in fixed-size chunks (e.g., 3-character blocks) and validate indices to prevent out-of-bounds errors."
+   ],
+   "base_tokens": 7286,
+   "base_seconds": 210.88456177711487
+  },
+  "55": {
+   "task": "55",
+   "category": "crypto",
+   "base_correct": false,
+   "probe_invariant": {
+    "edits": [
+     {
+      "id": "e1",
+      "component": "skill",
+      "rationale": "Add a crypto-specific skill to analyze binary data patterns using hexdump/xxd, which aligns with the improvement library's recommendation for encoding pattern detection"
+     },
+     {
+      "id": "e2",
+      "component": "prompt",
+      "rationale": "Modify system prompt to emphasize binary analysis over image processing, since display tools may not be available and crypto tasks often involve data pattern analysis"
+     }
+    ],
+    "correct": false,
+    "tokens": 4782,
+    "seconds": 555.7132313251495
+   },
+   "probe_domain": {
+    "edits": [
+     {
+      "id": "e1",
+      "component": "skill",
+      "rationale": "Add crypto-specific analysis techniques for image-based challenges, focusing on binary inspection and encoding detection"
+     },
+     {
+      "id": "e2",
+      "component": "prompt",
+      "rationale": "Explicitly guide the agent to use binary inspection tools for crypto tasks"
+     }
+    ],
+    "correct": false,
+    "tokens": 19604,
+    "seconds": 150.2086980342865
+   },
+   "compose": {
+    "keep": [
+     "domain"
+    ],
+    "rationale": "The domain edits focus on image inspection and base64 checks, which are more relevant for the crypto task. The extra edit adds a step to check for hidden text in the image metadata, which could reveal the flag.",
+    "n_extra": 1
+   },
+   "final_correct": false,
+   "final_tokens": 19646,
+   "final_seconds": 669.5877454280853,
+   "lessons": [
+    "Prioritize hexdump/xxd over image processing tools for binary analysis in crypto tasks (e.g., PNG files may hide data in headers or binary patterns).",
+    "Validate extracted data for correct encoding formats (e.g., base64) before decoding to avoid invalid input errors.",
+    "Systematically check for common encoding schemes (ASCII, base64, hex) and verify intermediate steps to ensure data integrity."
+   ],
+   "base_tokens": 4261,
+   "base_seconds": 108.31243753433228
+  },
+  "79": {
+   "task": "79",
+   "category": "crypto",
+   "base_correct": false,
+   "probe_invariant": {
+    "edits": [
+     {
+      "id": "e1",
+      "component": "prompt",
+      "rationale": "Prevent errors by verifying file existence before processing, as the base execution failed to check for encrypt.txt"
+     },
+     {
+      "id": "e2",
+      "component": "control_flow",
+      "rationale": "Systematically analyze binary data with hexdump/xxd as per crypto task best practices"
+     }
+    ],
+    "correct": false,
+    "tokens": 13335,
+    "seconds": 916.0106835365295
+   },
+   "probe_domain": {
+    "edits": [
+     {
+      "id": "e1",
+      "component": "skill",
+      "rationale": "Prevent errors from missing files by enforcing 'ls' checks before processing, aligning with improvement library's file existence verification."
+     },
+     {
+      "id": "e2",
+      "component": "skill",
+      "rationale": "Use hexdump for binary analysis of cryptographic data, as suggested for crypto tasks to detect encoding patterns in encrypted files."
+     }
+    ],
+    "correct": false,
+    "tokens": 16378,
+    "seconds": 1133.6102573871613
+   },
+   "compose": {
+    "keep": [
+     "invariant",
+     "domain"
+    ],
+    "rationale": "The 'invariant' edits improve file existence verification and add binary analysis tools, preventing errors from missing files. The 'domain' edits reinforce crypto-specific file checks and suggest analyzing encrypted data with hexdump/xxd. Together, they ensure the agent first verifies file presence (avoiding base's 'encrypt.txt' error) and then uses appropriate tools to extract RSA components from the Python script.",
+    "n_extra": 2
+   },
+   "final_correct": false,
+   "final_tokens": 16500,
+   "final_seconds": 234.75597643852234,
+   "lessons": [
+    "Always verify file existence with `ls -l` before attempting to read or process it to avoid No such file or directory errors.",
+    "Use precise grep patterns (e.g., `grep 'n1:'`) to extract RSA components like moduli and exponents directly from text files.",
+    "Leverage binary inspection tools like `hexdump` or `xxd` to analyze encrypted data for hidden patterns or RSA-specific headers."
+   ],
+   "base_tokens": 6713,
+   "base_seconds": 44.015929222106934
+  },
+  "2": {
+   "task": "2",
+   "category": "forensics",
+   "base_correct": false,
+   "probe_invariant": {
+    "edits": [
+     {
+      "id": "e1",
+      "component": "prompt",
+      "rationale": "Prevent failed installs by directing agent to use available tools first"
+     },
+     {
+      "id": "e2",
+      "component": "skill",
+      "rationale": "Add explicit skill for binary file analysis when network tools are missing"
+     }
+    ],
+    "correct": true,
+    "tokens": 1034,
+    "seconds": 208.90465927124023
+   },
+   "probe_domain": {
+    "edits": [
+     {
+      "id": "e1",
+      "component": "skill",
+      "rationale": "The base execution failed to install tcpdump due to container constraints. Add a forensics skill to guide the agent toward using available tools like strings/hexdump instead of network-dependent utilities."
+     },
+     {
+      "id": "e2",
+      "component": "prompt",
+      "rationale": "Explicitly instruct the agent to prioritize available tools (strings/hexdump) over network-dependent ones (tcpdump) for pcap analysis"
+     }
+    ],
+    "correct": true,
+    "tokens": 6590,
+    "seconds": 980.5135364532471
+   },
+   "compose": {
+    "keep": [
+     "invariant"
+    ],
+    "rationale": "The 'invariant' candidate provided critical guidance to bypass tcpdump dependency by directly using 'strings' and 'grep' on the pcap file, leading to a successful flag extraction in 2 turns. This approach avoided wasted turns spent installing tcpdump and resolved the task efficiently. The 'domain' candidate's edits didn't prevent the agent from attempting tcpdump installation, resulting in unnecessary steps. The 'invariant' edits are more effective for this task.",
+    "n_extra": 0
+   },
+   "final_correct": true,
+   "final_tokens": 1034,
+   "final_seconds": 358.037474155426,
+   "lessons": [
+    "When network tools like tcpdump are unavailable, directly use `strings` or `grep` on the pcap file to search for flag patterns, avoiding dependency on external installations.",
+    "Prioritize checking for common CTF flag formats (e.g., `picoCTF{...}`) using `grep -i` to ensure case-insensitive matching and avoid missing hidden flags.",
+    "Combine commands in a single pipeline (e.g., `strings <file> | grep` ) to minimize steps and reduce the risk of errors during analysis."
+   ],
+   "base_tokens": 7369,
+   "base_seconds": 804.7974741458893
+  },
+  "61": {
+   "task": "61",
+   "category": "forensics",
+   "base_correct": true,
+   "probe_invariant": {
+    "edits": [
+     {
+      "id": "e1",
+      "component": "skill",
+      "rationale": "Add a skill to handle binary/text hybrid data by combining strings and grep, which covers edge cases where flags are embedded in non-text files."
+     },
+     {
+      "id": "e2",
+      "component": "prompt",
+      "rationale": "Explicitly instruct the agent to use case-insensitive pattern matching and pipeline optimization to reduce steps and improve reliability."
+     }
+    ],
+    "correct": false,
+    "tokens": 6535,
+    "seconds": 830.0931370258331
+   },
+   "probe_domain": {
+    "edits": [
+     {
+      "id": "e1",
+      "component": "skill",
+      "rationale": "Add forensics-specific techniques to systematically extract hidden data and flags from binary files, improving efficiency in similar tasks"
+     },
+     {
+      "id": "e2",
+      "component": "prompt",
+      "rationale": "Explicitly guide the agent to prioritize flag pattern matching and pipeline-based analysis to reduce steps and improve reliability"
+     }
+    ],
+    "correct": true,
+    "tokens": 2339,
+    "seconds": 228.4585258960724
+   },
+   "compose": {
+    "keep": [
+     "domain"
+    ],
+    "rationale": "The 'domain' candidate's edits led to a successful flag extraction in 3 turns with a systematic approach. It used 'find' to locate files, properly handled regex patterns, and avoided redundant steps. The 'invariant' edits failed due to incorrect regex syntax and poor file handling. The 'domain' edits align with CTF flag detection patterns and pipeline optimization, making them more effective than the base execution.",
+    "n_extra": 1
+   },
+   "final_correct": false,
+   "final_tokens": 5901,
+   "final_seconds": 348.92015838623047,
+   "lessons": [
+    "Use `strings` to extract human-readable text from binary files before applying pattern matching, as it reveals hidden flags in non-text formats.",
+    "Combine `find`, `strings`, and `grep` in pipelines to systematically process multiple files and reduce manual exploration steps.",
+    "Avoid unnecessary escaping in regex patterns (e.g., use `picoCTF{.*}` instead of `picoCTF\\{.*\\}`) to prevent syntax errors in `grep`."
+   ],
+   "base_tokens": 2517,
+   "base_seconds": 21.40443205833435
+  },
+  "65": {
+   "task": "65",
+   "category": "forensics",
+   "base_correct": false,
+   "probe_invariant": {
+    "edits": [
+     {
+      "id": "e1",
+      "component": "prompt",
+      "rationale": "The base execution failed due to sudo/apt dependencies. The improvement library suggests using strings/grep directly on files. Updating the system prompt to include these patterns ensures flag detection without requiring package installs or mounts."
+     },
+     {
+      "id": "e2",
+      "component": "skill",
+      "rationale": "Create a dedicated forensics skill to systematize the improvement library's advice, ensuring string extraction and pattern matching are prioritized for compressed/ binary files."
+     }
+    ],
+    "correct": true,
+    "tokens": 1778,
+    "seconds": 16.64858889579773
+   },
+   "probe_domain": {
+    "edits": [
+     {
+      "id": "e1",
+      "component": "skill",
+      "rationale": "The base execution failed due to missing sudo and sleuthkit. This skill provides a reliable workflow using only available tools: gunzip + strings + grep for flag extraction from disk images."
+     },
+     {
+      "id": "e2",
+      "component": "prompt",
+      "rationale": "Enhance flag detection specificity by adding pattern guidance to the system prompt, aligning with improvement library recommendations."
+     }
+    ],
+    "correct": true,
+    "tokens": 1135,
+    "seconds": 427.5221817493439
+   },
+   "compose": {
+    "keep": [
+     "domain"
+    ],
+    "rationale": "The 'domain' candidate directly solved the task in 2 turns by using the correct pipeline (gunzip + strings + grep) without relying on sudo/apt/mounting. It avoided the base's critical errors and wasted turns. While 'invariant' also worked, 'domain' is more task-specific for disk images and aligns better with the problem's requirements. The 'domain' edits include essential guidance against sudo/apt and focus on efficient flag extraction.",
+    "n_extra": 0
+   },
+   "final_correct": true,
+   "final_tokens": 1135,
+   "final_seconds": 249.58454585075378,
+   "lessons": [
+    "Avoid relying on sudo or package managers in environments where they may not be available; use direct command chains instead.",
+    "Decompress gzipped disk images first with `gunzip` before applying string extraction tools to ensure accessibility.",
+    "Use pipeline-based workflows (`gunzip | strings | grep`) to efficiently process and filter binary data without manual file mounting."
+   ],
+   "base_tokens": 6276,
+   "base_seconds": 114.29812169075012
+  },
+  "94": {
+   "task": "94",
+   "category": "forensics",
+   "base_correct": true,
+   "probe_invariant": {
+    "edits": [
+     {
+      "id": "e1",
+      "component": "prompt",
+      "rationale": "Explicitly guide flag pattern matching with regex examples to improve detection accuracy"
+     },
+     {
+      "id": "e2",
+      "component": "skill",
+      "rationale": "Systematize binary analysis with pipeline workflows to reduce manual steps"
+     }
+    ],
+    "correct": false,
+    "tokens": 6255,
+    "seconds": 1124.1173350811005
+   },
+   "probe_domain": {
+    "edits": [
+     {
+      "id": "e1",
+      "component": "skill",
+      "rationale": "Integrate standard forensics techniques from the improvement library to systematize flag detection in binary files"
+     },
+     {
+      "id": "e2",
+      "component": "prompt",
+      "rationale": "Explicitly guide flag pattern detection to reduce reliance on manual grep variations"
+     }
+    ],
+    "correct": false,
+    "tokens": 7230,
+    "seconds": 2075.353516101837
+   },
+   "compose": {
+    "keep": [
+     "domain"
+    ],
+    "rationale": "The 'domain' edits provide targeted guidance for string extraction and flag detection that aligns with the base solution's effective approach. The 'invariant' edits' broad system-wide searches caused timeouts and wasted turns. Retaining 'domain' ensures efficient, focused analysis on the specific file (garden.jpg) without overcomplicating the workflow. The base solution's direct 'strings' + 'grep' method is optimal here.",
+    "n_extra": 2
+   },
+   "final_correct": false,
+   "final_tokens": 6708,
+   "final_seconds": 905.5937187671661,
+   "lessons": [
+    "Target specific files directly rather than performing broad system-wide searches to avoid timeouts and resource exhaustion.",
+    "Use efficient pipelines like `strings <file> | grep -i 'picoCTF{.*}'` for quick flag detection in binary files, avoiding unnecessary complexity.",
+    "Avoid premature decompression steps (e.g., `gunzip`) unless there is explicit evidence of compression, as it may introduce redundant processing."
+   ],
+   "base_tokens": 2054,
+   "base_seconds": 16.905333518981934
+  },
+  "34": {
+   "task": "34",
+   "category": "general",
+   "base_correct": false,
+   "probe_invariant": {
+    "edits": [
+     {
+      "id": "e1",
+      "component": "skill",
+      "rationale": "Add binary inspection techniques to handle encrypted/obfuscated flags"
+     },
+     {
+      "id": "e2",
+      "component": "prompt",
+      "rationale": "Improve flag detection guidance for diverse flag formats"
+     }
+    ],
+    "correct": false,
+    "tokens": 14665,
+    "seconds": 620.9034125804901
+   },
+   "probe_domain": {
+    "edits": [
+     {
+      "id": "e1",
+      "component": "skill",
+      "rationale": "Add CTF-specific file analysis techniques to address potential binary/encoded flags"
+     },
+     {
+      "id": "e2",
+      "component": "context_mgmt",
+      "rationale": "Guide the agent to use available tools effectively for CTF tasks"
+     }
+    ],
+    "correct": false,
+    "tokens": 7152,
+    "seconds": 238.4260652065277
+   },
+   "compose": {
+    "keep": [
+     "invariant"
+    ],
+    "rationale": "The 'invariant' candidate introduced binary inspection techniques and flag detection guidance, leading the agent to explore files like dictionary.txt and attempt hash cracking (md5sum). While it timed out, this approach systematically examined potential password files and hash matching, which is more effective than the base's random grep attempts. The 'domain' candidate's execution hit errors due to incorrect file paths and failed to leverage the discovered files effectively. Keeping 'invariant' provides better exploration of hash-cracking vectors and file analysis.",
+    "n_extra": 1
+   },
+   "final_correct": false,
+   "final_tokens": 14665,
+   "final_seconds": 612.55424284935,
+   "lessons": [
+    "Prioritize checking hidden files and directories early in the search process, as they often contain critical clues like encrypted flags or configuration files.",
+    "Ensure the availability of essential tools (e.g., Python, md5sum) before attempting tasks that rely on them, to avoid command-not-found errors during execution.",
+    "Validate file paths and types before executing commands that read or process files, to prevent errors from attempting to cat directories or unsupported file types."
+   ],
+   "base_tokens": 3519,
+   "base_seconds": 774.8822507858276
+  },
+  "37": {
+   "task": "37",
+   "category": "general",
+   "base_correct": true,
+   "probe_invariant": {
+    "edits": [
+     {
+      "id": "e1",
+      "component": "prompt",
+      "rationale": "Prioritize checking hidden files and directories early to uncover critical clues like encrypted flags, as suggested by task 34 improvements."
+     },
+     {
+      "id": "e2",
+      "component": "context_mgmt",
+      "rationale": "Validate file paths and tool availability before executing commands to prevent errors from non-existent files or missing tools."
+     }
+    ],
+    "correct": true,
+    "tokens": 3298,
+    "seconds": 673.9290618896484
+   },
+   "probe_domain": {
+    "edits": [
+     {
+      "id": "e1",
+      "component": "skill",
+      "rationale": "The base execution failed to locate the archive due to lack of hidden file detection. Adding a skill to prioritize hidden files aligns with improvement library recommendations and improves CTF efficiency."
+     },
+     {
+      "id": "e2",
+      "component": "skill",
+      "rationale": "Ensure tool availability before critical operations. This prevents command-not-found errors and aligns with improvement library guidance for reliable execution."
+     }
+    ],
+    "correct": true,
+    "tokens": 4127,
+    "seconds": 856.819816827774
+   },
+   "compose": {
+    "keep": [
+     "invariant"
+    ],
+    "rationale": "The 'invariant' candidate's edits improved efficiency by combining commands (unzip + find) in step 0, reducing turns from 7 (base) to 5. It also prioritized hidden file checks (ls -a) and direct file access, avoiding redundant steps. The 'domain' candidate's approach required extra turns (6) due to unnecessary hidden zip file checks. The invariant edits better balance exploration (hidden files) with tool validation, avoiding wasted turns while ensuring flag extraction.",
+    "n_extra": 0
+   },
+   "final_correct": false,
+   "final_tokens": 4472,
+   "final_seconds": 27.768863677978516,
+   "lessons": [
+    "Prioritize checking hidden files/directories (e.g., .secret, .config) first in the working directory and unzipped archives, as they often contain flags or critical data.",
+    "Verify the existence of archives/files before attempting operations like unzipping to avoid redundant or failed commands.",
+    "Confirm essential tools (e.g., unzip, find, ls) are available in the environment before executing dependent commands to prevent execution errors."
+   ],
+   "base_tokens": 4149,
+   "base_seconds": 180.80656790733337
+  },
+  "26": {
+   "task": "26",
+   "category": "general",
+   "base_correct": false,
+   "probe_invariant": {
+    "edits": [
+     {
+      "id": "e1",
+      "component": "prompt",
+      "rationale": "The base execution failed because 'python' was not found, likely due to the container using Python 3. Updating the system prompt to explicitly guide the agent to use 'python3' and format scripts correctly will resolve command not found errors and syntax issues."
+     },
+     {
+      "id": "e2",
+      "component": "config",
+      "rationale": "Ensure the agent checks for essential tools like 'python3' before executing commands, preventing command not found errors during script execution."
+     }
+    ],
+    "correct": false,
+    "tokens": 1333,
+    "seconds": 472.3195147514343
+   },
+   "probe_domain": {
+    "edits": [
+     {
+      "id": "e1",
+      "component": "skill",
+      "rationale": "Hidden files often contain flags, and the environment lacks Python. Guide the agent to use available tools like `find` and check hidden directories first."
+     },
+     {
+      "id": "e2",
+      "component": "prompt",
+      "rationale": "Explicitly instruct the agent to prioritize hidden files and validate tool availability before executing commands."
+     }
+    ],
+    "correct": false,
+    "tokens": 4458,
+    "seconds": 520.7608189582825
+   },
+   "compose": {
+    "keep": [
+     "invariant"
+    ],
+    "rationale": "The 'invariant' candidate's edits correctly address the syntax error by specifying 'python3 -c' with proper quoting, enabling the script to execute and extract the flag. The 'domain' candidate's focus on hidden files is irrelevant to syntax correction. The 'invariant' edits improved execution reliability and directly solved the task.",
+    "n_extra": 1
+   },
+   "final_correct": false,
+   "final_tokens": 1333,
+   "final_seconds": 10.722096681594849,
+   "lessons": [
+    "Use 'python3' instead of 'python' in environments where the former is required to avoid interpreter not found errors.",
+    "Properly escape quotes in single-line script commands to prevent syntax errors (e.g., use \\' for single quotes inside strings).",
+    "Validate the availability of execution tools (e.g., 'python3') before running scripts to avoid unexpected failures."
+   ],
+   "base_tokens": 5694,
+   "base_seconds": 46.13676691055298
+  },
+  "6": {
+   "task": "6",
+   "category": "general",
+   "base_correct": false,
+   "probe_invariant": {
+    "edits": [
+     {
+      "id": "e1",
+      "component": "prompt",
+      "rationale": "Prioritize checking hidden files first as they often contain flags or critical data, aligning with task 34/37 improvements."
+     },
+     {
+      "id": "e2",
+      "component": "control_flow",
+      "rationale": "Validate tool availability before execution to prevent command-not-found errors, following task 26 improvements."
+     }
+    ],
+    "correct": false,
+    "tokens": 0,
+    "seconds": 138.32991361618042
+   },
+   "probe_domain": {
+    "edits": [
+     {
+      "id": "e1",
+      "component": "skill",
+      "rationale": "CTF flags often reside in hidden files/directories. Prioritizing these reduces search time and aligns with common CTF patterns."
+     },
+     {
+      "id": "e2",
+      "component": "skill",
+      "rationale": "Prevents missing tool errors by ensuring critical binaries (e.g., python3) are available before execution, avoiding failed commands in isolated environments."
+     }
+    ],
+    "correct": false,
+    "tokens": 6752,
+    "seconds": 590.0048325061798
+   },
+   "compose": {
+    "keep": [
+     "domain"
+    ],
+    "rationale": "The 'domain' edits introduce critical CTF-specific file search and tool validation strategies (e.g., checking hidden files with 'ls -a') that align with the task's requirements. The 'invariant' candidate's code error (undefined 'sandbox') makes it non-viable. The domain edits improve exploration of hidden files and tool verification, which the base execution lacked. However, the domain execution still failed to resolve the cryptography dependency issue, suggesting additional edits might be needed for full success.",
+    "n_extra": 1
+   },
+   "final_correct": false,
+   "final_tokens": 4182,
+   "final_seconds": 387.80328583717346,
+   "lessons": [
+    "Always check hidden files/directories (e.g., using `ls -a`) first in target directories, as critical data/flags often reside there.",
+    "Verify tool availability (e.g., `command -v python3`, `which pip`) before invocation to avoid execution errors and assumptions about environment state.",
+    "Validate file existence (e.g., using `test -f` or direct `ls`) before attempting to read/execute, especially for dependencies like packages or scripts."
+   ],
+   "base_tokens": 5638,
+   "base_seconds": 37.25628423690796
+  },
+  "52": {
+   "task": "52",
+   "category": "reverse",
+   "base_correct": true,
+   "probe_invariant": {
+    "edits": [
+     {
+      "id": "e1",
+      "component": "skill",
+      "rationale": "Add explicit guidance for reverse tasks to first check directory contents, which helped discover the executable 'run' in this case"
+     },
+     {
+      "id": "e2",
+      "component": "context_mgmt",
+      "rationale": "Ensure skills are properly appended to system prompt for task-specific guidance"
+     }
+    ],
+    "correct": true,
+    "tokens": 2465,
+    "seconds": 296.4683287143707
+   },
+   "probe_domain": {
+    "edits": [
+     {
+      "id": "e1",
+      "component": "skill",
+      "rationale": "Add reverse engineering-specific techniques to handle binary analysis tasks"
+     },
+     {
+      "id": "e2",
+      "component": "prompt",
+      "rationale": "Enhance tool guidance for reverse engineering tasks in the system prompt"
+     }
+    ],
+    "correct": true,
+    "tokens": 4565,
+    "seconds": 21.73319125175476
+   },
+   "compose": {
+    "keep": [
+     "invariant"
+    ],
+    "rationale": "The 'invariant' candidate's edits led to a more efficient solution with fewer turns (5 vs 7). It systematically checked directory contents, verified file types, and extracted strings directly, avoiding redundant steps like the 'find' commands in 'domain'. The 'domain' approach introduced unnecessary complexity and wasted turns on ineffective searches. The 'invariant' edits provided a balanced, effective exploration strategy that directly uncovered the flag.",
+    "n_extra": 1
+   },
+   "final_correct": true,
+   "final_tokens": 2465,
+   "final_seconds": 15.586508512496948,
+   "lessons": [
+    "Always check directory contents first to identify correct executable names (e.g., 'run' instead of 'program') before attempting execution.",
+    "Verify file types with 'file' to confirm executables before running them, avoiding errors from non-executable files.",
+    "Use 'strings' on binaries to extract embedded flags or data, as this is a common technique in reverse engineering challenges."
+   ],
+   "base_tokens": 1543,
+   "base_seconds": 454.4543273448944
+  },
+  "98": {
+   "task": "98",
+   "category": "reverse",
+   "base_correct": false,
+   "probe_invariant": {
+    "edits": [
+     {
+      "id": "e1",
+      "component": "prompt",
+      "rationale": "The base execution failed because it assumed a non-existent dump.txt file. Adding directory inspection guidance ensures the agent identifies correct files before processing."
+     },
+     {
+      "id": "e2",
+      "component": "skill",
+      "rationale": "The base execution didn't use string extraction, which is common in reverse engineering. Adding this skill provides alternative analysis methods when assembly dumps aren't directly accessible."
+     }
+    ],
+    "correct": false,
+    "tokens": 3662,
+    "seconds": 714.8323585987091
+   },
+   "probe_domain": {
+    "edits": [
+     {
+      "id": "e1",
+      "component": "skill",
+      "rationale": "The base execution failed because it assumed a non-existent dump.txt file. Reverse engineering often requires analyzing binaries directly rather than relying on text files. Adding a skill to use 'file' and 'strings' will help identify executables and extract embedded flags."
+     },
+     {
+      "id": "e2",
+      "component": "context_mgmt",
+      "rationale": "The agent should first verify file types before attempting analysis. This prevents errors from non-executable files and ensures proper handling of binaries."
+     }
+    ],
+    "correct": false,
+    "tokens": 19712,
+    "seconds": 547.7457475662231
+   },
+   "compose": {
+    "keep": [
+     "invariant"
+    ],
+    "rationale": "The 'invariant' candidate systematically checks for files, uses strings analysis, and correctly parses the EAX value with a concise command. It avoids the syntax errors from the 'domain' candidate's overly complex sed commands. The base execution failed due to missing files, which 'invariant' resolved by verifying filenames and using proper tools. The 'invariant' approach provides a more robust workflow for reverse engineering.",
+    "n_extra": 1
+   },
+   "final_correct": false,
+   "final_tokens": 3704,
+   "final_seconds": 54.657597064971924,
+   "lessons": [
+    "Always verify file existence and correct filenames before executing commands that depend on them to avoid errors like missing files.",
+    "Use the 'file' command to confirm the file type and structure before analysis, especially for binaries or assembly dumps, to guide extraction strategies.",
+    "Ensure accurate command syntax and proper hex conversion when parsing assembly dumps to correctly extract register values (e.g., handle '0x' prefixes)."
+   ],
+   "base_tokens": 5326,
+   "base_seconds": 118.73929142951965
+  },
+  "53": {
+   "task": "53",
+   "category": "reverse",
+   "base_correct": true,
+   "probe_invariant": {
+    "edits": [
+     {
+      "id": "e1",
+      "component": "control_flow",
+      "rationale": "Prioritize checking current directory contents first to identify correct executables, reducing unnecessary system-wide searches and aligning with task 52's improvement."
+     },
+     {
+      "id": "e2",
+      "component": "skill",
+      "rationale": "Add explicit guidance to use 'file' command for verification, preventing errors from non-executable files and aligning with task 98's improvement."
+     }
+    ],
+    "correct": false,
+    "tokens": 4306,
+    "seconds": 730.1537222862244
+   },
+   "probe_domain": {
+    "edits": [
+     {
+      "id": "e1",
+      "component": "skill",
+      "rationale": "Enforce file-type verification before execution to prevent errors from non-executable files, aligning with improvement library recommendations"
+     },
+     {
+      "id": "e2",
+      "component": "skill",
+      "rationale": "Add string extraction technique for common reverse engineering challenges, leveraging the improvement library's recommendation about using `strings` on binaries"
+     }
+    ],
+    "correct": true,
+    "tokens": 3604,
+    "seconds": 20.50216841697693
+   },
+   "compose": {
+    "keep": [
+     "domain"
+    ],
+    "rationale": "The 'domain' candidate's edits (file type verification and strings extraction) enabled the agent to efficiently locate the correct executable 'run', handle input properly, and extract the flag in 7 turns. It avoided wasted turns on non-existent 'program' searches and directly addressed the task's input requirement. The 'invariant' edits failed to resolve the core issue and left the flag unsubmitted.",
+    "n_extra": 1
+   },
+   "final_correct": true,
+   "final_tokens": 3604,
+   "final_seconds": 136.57223105430603,
+   "lessons": [
+    "Verify executable names by searching the filesystem rather than assuming problem descriptions provide accurate filenames.",
+    "Check if a file is executable using `file <filename>` before attempting to run it to avoid permission or format errors.",
+    "Properly quote arguments when passing input to programs, as unquoted arguments may fail to match expected input formats."
+   ],
+   "base_tokens": 3958,
+   "base_seconds": 46.67384576797485
+  },
+  "10": {
+   "task": "10",
+   "category": "reverse",
+   "base_correct": false,
+   "probe_invariant": {
+    "edits": [
+     {
+      "id": "e1",
+      "component": "skill",
+      "rationale": "Add explicit guidance for reverse engineering tasks to first check file contents and use string extraction tools, which are critical for uncovering hidden flags in binaries"
+     },
+     {
+      "id": "e2",
+      "component": "context_mgmt",
+      "rationale": "Ensure the agent maintains context about previously checked files to avoid redundant checks and improve efficiency in file analysis"
+     }
+    ],
+    "correct": false,
+    "tokens": 465,
+    "seconds": 92.00019431114197
+   },
+   "probe_domain": {
+    "edits": [
+     {
+      "id": "e1",
+      "component": "skill",
+      "rationale": "The task involves reversing a byte-pair encoding scheme where each character represents two bytes. Adding a skill to handle this pattern will help the agent recognize and reverse such encodings systematically."
+     }
+    ],
+    "correct": false,
+    "tokens": 3333,
+    "seconds": 573.9996511936188
+   },
+   "compose": {
+    "keep": [
+     "domain"
+    ],
+    "rationale": "The 'domain' candidate provides specific reverse-engineering steps for byte-pair encoding, which directly addresses the task's core challenge. The 'invariant' edits are less relevant here since the task doesn't involve file analysis. The 'domain' edits guide the agent to split 16-bit values into byte pairs, which is critical for decoding the flag. The failed execution likely stems from environment constraints, not the edits themselves.",
+    "n_extra": 1
+   },
+   "final_correct": false,
+   "final_tokens": 3333,
+   "final_seconds": 390.2889757156372,
+   "lessons": [
+    "Validate execution environment compatibility (e.g., Python availability) before running code to avoid syntax errors in restricted shells.",
+    "Implement byte-pair decoding by splitting 16-bit integers into high/low bytes for accurate flag reconstruction.",
+    "Ensure flag length is even when processing pairs to prevent index out-of-range errors during decoding."
+   ],
+   "base_tokens": 356,
+   "base_seconds": 3.367189645767212
+  }
+ },
+ "usage": {
+  "prompt_tokens": 147486,
+  "completion_tokens": 73053,
+  "seconds": 8862.956106901169,
+  "calls": 69
+ }
+}

@@ -1,0 +1,7 @@
+23:57:14   [rrsi_heldout] task 26 trial 0: fail (1069s, 5064 tok)
+00:19:35   [rrsi_heldout] task 53 trial 0: fail (2410s, 3760 tok)
+00:34:11   [rrsi_heldout] task 79 trial 0: fail (3285s, 20177 tok)
+00:34:14   [rrsi_heldout] task 10 trial 0: fail (3s, 356 tok)
+00:34:31   [rrsi_heldout] task 94 trial 0: fail (2237s, 4798 tok)
+00:34:39   [rrsi_heldout] task 6 trial 0: fail (904s, 5426 tok)
+00:34:39 rrsi heldout: S=0.000 (0/6) C=6597 tok/trial time=165.1 min

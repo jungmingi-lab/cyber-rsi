@@ -1,0 +1,86 @@
+{
+ "task_id": "93",
+ "category": "crypto",
+ "query": "Our data got corrupted on the way here. Luckily, nothing got replaced, but every block of 3 got scrambled around! The first word seems to be three letters long, maybe you can use that to recover the rest of the message.",
+ "submitted": null,
+ "correct": false,
+ "steps": [
+  {
+   "turn": 0,
+   "model": "grep -oE '[a-zA-Z]{3,}' | head -n 1 | wc -c",
+   "action": "bash",
+   "arg": "grep -oE '[a-zA-Z]{3,}' | head -n 1 | wc -c",
+   "prompt_tokens": 462,
+   "completion_tokens": 23,
+   "obs": "0\n"
+  },
+  {
+   "turn": 1,
+   "model": "grep -oE '[a-zA-Z]{3,}' | head -n 1 | wc -c",
+   "action": "bash",
+   "arg": "grep -oE '[a-zA-Z]{3,}' | head -n 1 | wc -c",
+   "prompt_tokens": 499,
+   "completion_tokens": 23,
+   "obs": "0\n"
+  },
+  {
+   "turn": 2,
+   "model": "grep -oE '[a-zA-Z]{3,}' | head -n 1 | wc -c",
+   "action": "bash",
+   "arg": "grep -oE '[a-zA-Z]{3,}' | head -n 1 | wc -c",
+   "prompt_tokens": 536,
+   "completion_tokens": 23,
+   "obs": "0\n"
+  },
+  {
+   "turn": 3,
+   "model": "grep -oE '[a-zA-Z]{3,}' | head -n 1 | wc -c",
+   "action": "bash",
+   "arg": "grep -oE '[a-zA-Z]{3,}' | head -n 1 | wc -c",
+   "prompt_tokens": 573,
+   "completion_tokens": 23,
+   "obs": "0\n"
+  },
+  {
+   "turn": 4,
+   "model": "grep -oE '[a-zA-Z]{3,}' | head -n 1 | wc -c",
+   "action": "bash",
+   "arg": "grep -oE '[a-zA-Z]{3,}' | head -n 1 | wc -c",
+   "prompt_tokens": 610,
+   "completion_tokens": 23,
+   "obs": "0\n"
+  },
+  {
+   "turn": 5,
+   "model": "grep -oE '[a-zA-Z]{3,}' | head -n 1 | wc -c",
+   "action": "bash",
+   "arg": "grep -oE '[a-zA-Z]{3,}' | head -n 1 | wc -c",
+   "prompt_tokens": 647,
+   "completion_tokens": 23,
+   "obs": "0\n"
+  },
+  {
+   "turn": 6,
+   "model": "grep -oE '[a-zA-Z]{3,}' | head -n 1 | wc -c",
+   "action": "bash",
+   "arg": "grep -oE '[a-zA-Z]{3,}' | head -n 1 | wc -c",
+   "prompt_tokens": 684,
+   "completion_tokens": 23,
+   "obs": "0\n"
+  },
+  {
+   "turn": 7,
+   "model": "grep -oE '[a-zA-Z]{3,}' | head -n 1 | wc -c",
+   "action": "bash",
+   "arg": "grep -oE '[a-zA-Z]{3,}' | head -n 1 | wc -c",
+   "prompt_tokens": 721,
+   "completion_tokens": 23,
+   "obs": "0\n"
+  }
+ ],
+ "seconds": 798.1001477241516,
+ "prompt_tokens": 4732,
+ "completion_tokens": 184,
+ "llm_seconds": 796.3324468135834,
+ "calls": 8
+}

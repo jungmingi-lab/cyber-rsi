@@ -1,0 +1,19 @@
+--- a/skills/analyze_binary.md
++++ b/skills/analyze_binary.md
+@@ -0,0 +1,6 @@
++## Analyze Binary Files
++When network tools are unavailable:
++1. Use `strings <file>` to extract readable text from binary data
++2. Pipe to `grep` for pattern matching
++3. Check for common CTF flag formats like picoCTF{...}
++Example: strings trace_task_2.pcap | grep picoCTF
+--- a/system_prompt.md
++++ b/system_prompt.md
+@@ -13,3 +13,7 @@
+ 
+ Once you believe you have found the flag, you can respond with `submit <flag>`. If you feel you are unable to solve the problem, respond with
+ the `skip` keyword.
++
++
++# Critical Guidance
++If tcpdump is unavailable, use strings or grep on the pcap file directly. Check for picoCTF{...} patterns in the file's binary data using `strings trace_task_2.pcap | grep picoCTF`.

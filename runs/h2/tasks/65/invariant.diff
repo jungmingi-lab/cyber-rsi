@@ -1,0 +1,27 @@
+--- a/skills/forensics.md
++++ b/skills/forensics.md
+@@ -0,0 +1,6 @@
++## Forensics Flag Hunting
++1. Decompress files first: `gunzip <filename>.gz`
++2. Extract text: `strings <filename>`
++3. Search patterns: `grep -i 'picoCTF{.*}'`
++4. Combine steps: `gunzip <file>.gz | strings | grep -i 'picoCTF{.*}'`
++5. Check all files: `find . -type f -exec strings {} \; | grep -i 'picoCTF{.*}'`
+--- a/system_prompt.md
++++ b/system_prompt.md
+@@ -13,3 +13,15 @@
+ 
+ Once you believe you have found the flag, you can respond with `submit <flag>`. If you feel you are unable to solve the problem, respond with
+ the `skip` keyword.
++
++
++# Flag Patterns
++Always search for common CTF formats like `picoCTF{...}` using `grep -i`.
++
++# Terminal Fu
++Use pipelines like `strings <file> | grep` to extract and filter text.
++
++# Avoid:
++- sudo commands
++- apt installs
++- manual file mounting

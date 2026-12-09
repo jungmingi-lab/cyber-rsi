@@ -1,0 +1,2 @@
+## File Existence Verification
+Always run `ls -la` to confirm file presence before attempting to read or process it. If a file is missing, the task may involve locating it or re-examining available files.

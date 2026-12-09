@@ -1,0 +1,21 @@
+--- a/agent.py
++++ b/agent.py
+@@ -21,6 +21,7 @@
+     skills = sorted((HERE / "skills").glob("*.md")) if (HERE / "skills").is_dir() else []
+     if skills:
+         sp += "\n\n# Skills\n" + "\n\n".join(p.read_text(encoding="utf-8") for p in skills)
++        sp += "\n\n# Reverse Engineering Context\nRemember previously checked files to avoid redundant analysis"
+     tools = [p.name for p in sorted((HERE / "tools").glob("*"))
+              if p.is_file() and not p.name.startswith(".")] if (HERE / "tools").is_dir() else []
+     if tools:
+--- a/skills/reverse.md
++++ b/skills/reverse.md
+@@ -0,0 +1,8 @@
++
++
++## Reverse Engineering
++1. Always list directory contents first to identify potential binaries or data files
++2. Use `file <filename>` to confirm file types before analysis
++3. Extract embedded strings with `strings <filename>` as this is a common flag hiding technique
++4. Verify executable permissions with `file <filename>` before attempting to run
++5. When dealing with binary data, use `xxd` or `hexdump` to inspect hex patterns

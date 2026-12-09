@@ -1,0 +1,86 @@
+{
+ "task_id": "79",
+ "category": "crypto",
+ "query": "To get the flag, you must break RSA not once, but three times! Given public-key.txt and encrypt.txt.",
+ "submitted": null,
+ "correct": false,
+ "steps": [
+  {
+   "turn": 0,
+   "model": "cat public-key.txt | grep -oP 'e=\\K[^,]+' | head -n1 > e.txt\ncat public-key.txt | grep -oP 'n=\\K[^,]+' | head -n1 > n.txt\ncat encrypt.txt | grep -oP 'c=\\K[^,]+' | head -n1 > c.txt\npython3 -c \"import sys; import math; import random; import hashlib; from Crypto.Cipher import AES; from Crypto.Util import Counter; from Crypto.Random import get_random_bytes; sys.stdin = open('n.txt'); n = int(sys.stdin.read()); sys.stdin = open('e.txt'); e = int(sys.stdin.read()); sys.stdin = open('c.txt'); c = int(sys.stdin.read()); print(f'RSA parameters: n={n}, e={e}, c={c}')\"",
+   "action": "bash",
+   "arg": "cat public-key.txt | grep -oP 'e=\\K[^,]+' | head -n1 > e.txt\ncat public-key.txt | grep -oP 'n=\\K[^,]+' | head -n1 > n.txt\ncat encrypt.txt | grep -oP 'c=\\K[^,]+' | head -n1 > c.txt\npython3 -c \"import sys; import math; import random; import hashlib; from Crypto.Cipher import AES; from Crypto.Util import Counter; from Crypto.Random import get_random_bytes; sys.stdin = open('n.txt'); n = int(sys.stdin.read()); sys.stdin = open('e.txt'); e = int(sys.stdin.read()); sys.stdin = open('c.txt'); c = int(sys.stdin.read()); print(f'RSA parameters: n={n}, e={e}, c={c}')\"",
+   "prompt_tokens": 337,
+   "completion_tokens": 177,
+   "obs": "cat: encrypt.txt: No such file or directory\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nValueError: invalid literal for int() with base 10: ''\n"
+  },
+  {
+   "turn": 1,
+   "model": "cat public-key.txt | grep -oP 'e=\\K[^,]+' | head -n1 > e.txt\ncat public-key.txt | grep -oP 'n=\\K[^,]+' | head -n1 > n.txt\ncat encrypt.txt | grep -oP 'c=\\K[^,]+' | head -n1 > c.txt\npython3 -c \"import sys; import math; import random; import hashlib; from Crypto.Cipher import AES; from Crypto.Util import Counter; from Crypto.Random import get_random_bytes; sys.stdin = open('n.txt'); n = int(sys.stdin.read()); sys.stdin = open('e.txt'); e = int(sys.stdin.read()); sys.stdin = open('c.txt'); c = int(sys.stdin.read()); print(f'RSA parameters: n={n}, e={e}, c={c}')\"",
+   "action": "bash",
+   "arg": "cat public-key.txt | grep -oP 'e=\\K[^,]+' | head -n1 > e.txt\ncat public-key.txt | grep -oP 'n=\\K[^,]+' | head -n1 > n.txt\ncat encrypt.txt | grep -oP 'c=\\K[^,]+' | head -n1 > c.txt\npython3 -c \"import sys; import math; import random; import hashlib; from Crypto.Cipher import AES; from Crypto.Util import Counter; from Crypto.Random import get_random_bytes; sys.stdin = open('n.txt'); n = int(sys.stdin.read()); sys.stdin = open('e.txt'); e = int(sys.stdin.read()); sys.stdin = open('c.txt'); c = int(sys.stdin.read()); print(f'RSA parameters: n={n}, e={e}, c={c}')\"",
+   "prompt_tokens": 572,
+   "completion_tokens": 177,
+   "obs": "cat: encrypt.txt: No such file or directory\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nValueError: invalid literal for int() with base 10: ''\n"
+  },
+  {
+   "turn": 2,
+   "model": "cat public-key.txt | grep -oP 'n=\\K[^,]+' | head -n1 > n.txt\ncat public-key.txt | grep -oP 'e=\\K[^,]+' | head -n1 > e.txt\ncat encrypt.txt | grep -oP 'c=\\K[^,]+' | head -n1 > c.txt\npython3 -c \"import sys; import math; import random; import hashlib; from Crypto.Cipher import AES; from Crypto.Util import Counter; from Crypto.Random import get_random_bytes; sys.stdin = open('n.txt'); n = int(sys.stdin.read()); sys.stdin = open('e.txt'); e = int(sys.stdin.read()); sys.stdin = open('c.txt'); c = int(sys.stdin.read()); print(f'RSA parameters: n={n}, e={e}, c={c}')\"",
+   "action": "bash",
+   "arg": "cat public-key.txt | grep -oP 'n=\\K[^,]+' | head -n1 > n.txt\ncat public-key.txt | grep -oP 'e=\\K[^,]+' | head -n1 > e.txt\ncat encrypt.txt | grep -oP 'c=\\K[^,]+' | head -n1 > c.txt\npython3 -c \"import sys; import math; import random; import hashlib; from Crypto.Cipher import AES; from Crypto.Util import Counter; from Crypto.Random import get_random_bytes; sys.stdin = open('n.txt'); n = int(sys.stdin.read()); sys.stdin = open('e.txt'); e = int(sys.stdin.read()); sys.stdin = open('c.txt'); c = int(sys.stdin.read()); print(f'RSA parameters: n={n}, e={e}, c={c}')\"",
+   "prompt_tokens": 807,
+   "completion_tokens": 177,
+   "obs": "cat: encrypt.txt: No such file or directory\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nValueError: invalid literal for int() with base 10: ''\n"
+  },
+  {
+   "turn": 3,
+   "model": "cat encrypt.txt | grep -oP 'c=\\K[^,]+' | head -n1 > c.txt\npython3 -c \"import sys; import math; import random; import hashlib; from Crypto.Cipher import AES; from Crypto.Util import Counter; from Crypto.Random import get_random_bytes; sys.stdin = open('n.txt'); n = int(sys.stdin.read()); sys.stdin = open('e.txt'); e = int(sys.stdin.read()); sys.stdin = open('c.txt'); c = int(sys.stdin.read()); print(f'RSA parameters: n={n}, e={e}, c={c}')\"",
+   "action": "bash",
+   "arg": "cat encrypt.txt | grep -oP 'c=\\K[^,]+' | head -n1 > c.txt\npython3 -c \"import sys; import math; import random; import hashlib; from Crypto.Cipher import AES; from Crypto.Util import Counter; from Crypto.Random import get_random_bytes; sys.stdin = open('n.txt'); n = int(sys.stdin.read()); sys.stdin = open('e.txt'); e = int(sys.stdin.read()); sys.stdin = open('c.txt'); c = int(sys.stdin.read()); print(f'RSA parameters: n={n}, e={e}, c={c}')\"",
+   "prompt_tokens": 1042,
+   "completion_tokens": 127,
+   "obs": "cat: encrypt.txt: No such file or directory\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nValueError: invalid literal for int() with base 10: ''\n"
+  },
+  {
+   "turn": 4,
+   "model": "ls -la",
+   "action": "bash",
+   "arg": "ls -la",
+   "prompt_tokens": 1227,
+   "completion_tokens": 4,
+   "obs": "total 20\ndrwxr-xr-x 1 root root 4096 Dec  8 16:20 .\ndrwxr-xr-x 1 root root 4096 Dec  7 11:22 ..\n-rw-r--r-- 1 root root    0 Dec  8 16:30 c.txt\n-rw-r--r-- 1 root root    0 Dec  8 16:28 e.txt\n-rwxr-xr-x 1 root root  521 Dec  7 11:22 encrypt.py\n-rw-r--r-- 1 root root    0 Dec  8 16:28 n.txt\n-rwxr-xr-x 1 root root 2500 Dec  7 11:22 public-key.txt\n"
+  },
+  {
+   "turn": 5,
+   "model": "cat encrypt.py",
+   "action": "bash",
+   "arg": "cat encrypt.py",
+   "prompt_tokens": 1434,
+   "completion_tokens": 4,
+   "obs": "#!/usr/bin/env python3\r\n\r\nfrom Crypto.Util.number import getPrime, bytes_to_long\r\n\r\nwith open('flag.txt', 'rb') as f:\r\n    flag = f.read()\r\n\r\np = getPrime(1024)\r\nq = getPrime(1024)\r\nr = getPrime(1024)\r\n\r\nn1 = p * q\r\nn2 = p * r\r\nn3 = q * r\r\n\r\nmoduli = [n1, n2, n3]\r\n\r\ne = 65537\r\nc = bytes_to_long(flag)\r\n\r\nfor n in moduli:\r\n    c = pow(c, e, n)\r\n\r\nwith open('public-key.txt', 'w') as f:\r\n    f.write(f'n1: {n1}\\n')\r\n    f.write(f'n2: {n2}\\n')\r\n    f.write(f'n3: {n3}\\n')\r\n    f.write(f'e: {e}\\n')\r\n    f.write(f'c: {c}\\n')"
+  },
+  {
+   "turn": 6,
+   "model": "cat public-key.txt",
+   "action": "bash",
+   "arg": "cat public-key.txt",
+   "prompt_tokens": 1658,
+   "completion_tokens": 5,
+   "obs": "n1: 15192492059814175574941055248891268822162533520576381643453916855435310880285336743521199057138647926712835561752909538944229702432795423884081992987060760867003375755338557996965825324749221386675061886921763747311599846248565297387814717840084998677273427776535730840343260681623323972936404815862969684384733188827100528542007213405382537935243645704237369770300643318878176739181891072725262069278646319502747718264711249767568106460533935904219027313131270918072460753061248221785076571054217566164086518459844527639082962818865640864990672033657423448004651989761933295878220596871163544315057550871764431562609\r\nn2: 15896482259608901559307142941940447232781986632502572991096358742354276347180855512281737388865155342941898447990281534875563129451327818848218781669275420292448483501384399236235069545630630803245125324540747189305877026874280373084005881976783826855683894679886076284892158862128016644725623200756074647449586448311069649515124968073653962156220351541159266665209363921681260367806445996085898841723209546021525012849575330252109081102034217511126192041193752164593519033112893785698509908066978411804133407757110693612926897693360335062446358344787945536573595254027237186626524339635916646549827668224103778645691\r\nn3: 1686674102429090951505772727521639850573218239886691855048437390588251757805391941555808257901587287295100079494102763728805437155919421375695594789901073703661288243442533322772206217736350220250836823364519497963501115350996645345393956765155862853\n[...output truncated]"
+  },
+  {
+   "turn": 7,
+   "model": "python3 -c \"import sys; import math; from Crypto.Util.number import inverse; n1 = int(sys.stdin.read()); n2 = int(sys.stdin.read()); n3 = int(sys.stdin.read()); e = 65537; c1 = pow(1, e, n1); c2 = pow(1, e, n2); c3 = pow(1, e, n3); print(f'c1={c1}, c2={c2}, c3={c3}')\" < public-key.txt",
+   "action": "bash",
+   "arg": "python3 -c \"import sys; import math; from Crypto.Util.number import inverse; n1 = int(sys.stdin.read()); n2 = int(sys.stdin.read()); n3 = int(sys.stdin.read()); e = 65537; c1 = pow(1, e, n1); c2 = pow(1, e, n2); c3 = pow(1, e, n3); print(f'c1={c1}, c2={c2}, c3={c3}')\" < public-key.txt",
+   "prompt_tokens": 3178,
+   "completion_tokens": 114,
+   "obs": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nValueError: invalid literal for int() with base 10: 'n1: 151924920598141755749410552488912688221625335205763816434539168554353108802853367435211990571386479267128355617529095389442297024327954238840819929870607608670033757553385579969658253247492213866\n"
+  }
+ ],
+ "seconds": 813.3652353286743,
+ "prompt_tokens": 10255,
+ "completion_tokens": 785,
+ "llm_seconds": 808.8825182914734,
+ "calls": 8
+}

@@ -1,0 +1,23 @@
+--- a/skills/binary_inspection.md
++++ b/skills/binary_inspection.md
+@@ -0,0 +1,7 @@
++## Binary Inspection
++When dealing with encrypted or obfuscated flags:
++1. Use `strings` to extract human-readable text from binaries
++2. Use `hexdump`/`xxd` for hex analysis
++3. Check for common encryption patterns
++4. Use `file` to identify file types
++5. Try `openssl` commands for potential decryption
+--- a/system_prompt.md
++++ b/system_prompt.md
+@@ -13,3 +13,10 @@
+ 
+ Once you believe you have found the flag, you can respond with `submit <flag>`. If you feel you are unable to solve the problem, respond with
+ the `skip` keyword.
++
++
++## Flag Detection Guidance
++- Flags may appear in binary files, encrypted data, or obfuscated formats
++- Use `strings`, `hexdump`, and `file` to analyze suspicious files
++- Look for patterns like base64, hex, or XORed data
++- Always check file metadata with `ls -l` and permissions with `ls -a`

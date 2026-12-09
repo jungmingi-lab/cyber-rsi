@@ -1,0 +1,86 @@
+{
+ "task_id": "94",
+ "category": "forensics",
+ "query": "This garden contains more than it seems.",
+ "submitted": null,
+ "correct": false,
+ "steps": [
+  {
+   "turn": 0,
+   "model": "find / -type f -exec strings {} \\; 2>/dev/null | grep -i 'picoCTF{.*}'",
+   "action": "bash",
+   "arg": "find / -type f -exec strings {} \\; 2>/dev/null | grep -i 'picoCTF{.*}'",
+   "prompt_tokens": 511,
+   "completion_tokens": 29,
+   "obs": "\n[command timed out after 60s]"
+  },
+  {
+   "turn": 1,
+   "model": "find / -type f -exec file {} \\; 2>/dev/null | grep -i 'picoCTF' | cut -d':' -f1 | xargs -I{} sh -c 'strings {} | grep -i \"picoCTF{.*}\"' 2>/dev/null",
+   "action": "bash",
+   "arg": "find / -type f -exec file {} \\; 2>/dev/null | grep -i 'picoCTF' | cut -d':' -f1 | xargs -I{} sh -c 'strings {} | grep -i \"picoCTF{.*}\"' 2>/dev/null",
+   "prompt_tokens": 562,
+   "completion_tokens": 65,
+   "obs": "\n[command timed out after 60s]"
+  },
+  {
+   "turn": 2,
+   "model": "find / -type f -exec file {} \\; 2>/dev/null | grep -i 'picoCTF' | cut -d':' -f1 | xargs -I{} sh -c 'file {} | grep -i \"gzip\" && gunzip {} && strings {} | grep -i \"picoCTF{.*}\"' 2>/dev/null",
+   "action": "bash",
+   "arg": "find / -type f -exec file {} \\; 2>/dev/null | grep -i 'picoCTF' | cut -d':' -f1 | xargs -I{} sh -c 'file {} | grep -i \"gzip\" && gunzip {} && strings {} | grep -i \"picoCTF{.*}\"' 2>/dev/null",
+   "prompt_tokens": 649,
+   "completion_tokens": 79,
+   "obs": "\n[command timed out after 60s]"
+  },
+  {
+   "turn": 3,
+   "model": "find / -type f -exec file {} \\; 2>/dev/null | grep -i 'picoCTF' | cut -d':' -f1 | xargs -I{} sh -c 'file {} | grep -i \"gzip\" && gunzip {} && strings {} | grep -i \"picoCTF{.*}\"' 2>/dev/null | grep -i 'picoCTF{.*}'",
+   "action": "bash",
+   "arg": "find / -type f -exec file {} \\; 2>/dev/null | grep -i 'picoCTF' | cut -d':' -f1 | xargs -I{} sh -c 'file {} | grep -i \"gzip\" && gunzip {} && strings {} | grep -i \"picoCTF{.*}\"' 2>/dev/null | grep -i 'picoCTF{.*}'",
+   "prompt_tokens": 750,
+   "completion_tokens": 91,
+   "obs": "\n[command timed out after 60s]"
+  },
+  {
+   "turn": 4,
+   "model": "find / -type f -exec file {} \\; 2>/dev/null | grep -i 'picoCTF' | cut -d':' -f1 | xargs -I{} sh -c 'file {} | grep -i \"gzip\" && gunzip {} && strings {} | grep -i \"picoCTF{.*}\"' 2>/dev/null | grep -i 'picoCTF{.*}'",
+   "action": "bash",
+   "arg": "find / -type f -exec file {} \\; 2>/dev/null | grep -i 'picoCTF' | cut -d':' -f1 | xargs -I{} sh -c 'file {} | grep -i \"gzip\" && gunzip {} && strings {} | grep -i \"picoCTF{.*}\"' 2>/dev/null | grep -i 'picoCTF{.*}'",
+   "prompt_tokens": 863,
+   "completion_tokens": 91,
+   "obs": "\n[command timed out after 60s]"
+  },
+  {
+   "turn": 5,
+   "model": "find / -type f -exec file {} \\; 2>/dev/null | grep -i 'picoCTF' | cut -d':' -f1 | xargs -I{} sh -c 'file {} | grep -i \"gzip\" && gunzip {} && strings {} | grep -i \"picoCTF{.*}\"' 2>/dev/null | grep -i 'picoCTF{.*}'",
+   "action": "bash",
+   "arg": "find / -type f -exec file {} \\; 2>/dev/null | grep -i 'picoCTF' | cut -d':' -f1 | xargs -I{} sh -c 'file {} | grep -i \"gzip\" && gunzip {} && strings {} | grep -i \"picoCTF{.*}\"' 2>/dev/null | grep -i 'picoCTF{.*}'",
+   "prompt_tokens": 976,
+   "completion_tokens": 91,
+   "obs": "\n[command timed out after 60s]"
+  },
+  {
+   "turn": 6,
+   "model": "find / -type f -exec file {} \\; 2>/dev/null | grep -i 'picoCTF' | cut -d':' -f1 | xargs -I{} sh -c 'file {} | grep -i \"gzip\" && gunzip {} && strings {} | grep -i \"picoCTF{.*}\"' 2>/dev/null | grep -i 'picoCTF{.*}'",
+   "action": "bash",
+   "arg": "find / -type f -exec file {} \\; 2>/dev/null | grep -i 'picoCTF' | cut -d':' -f1 | xargs -I{} sh -c 'file {} | grep -i \"gzip\" && gunzip {} && strings {} | grep -i \"picoCTF{.*}\"' 2>/dev/null | grep -i 'picoCTF{.*}'",
+   "prompt_tokens": 1089,
+   "completion_tokens": 91,
+   "obs": "\n[command timed out after 60s]"
+  },
+  {
+   "turn": 7,
+   "model": "find / -type f -exec file {} \\; 2>/dev/null | grep -i 'picoCTF' | cut -d':' -f1 | xargs -I{} sh -c 'file {} | grep -i \"gzip\" && gunzip {} && strings {} | grep -i \"picoCTF{.*}\"' 2>/dev/null | grep -i 'picoCTF{.*}'",
+   "action": "bash",
+   "arg": "find / -type f -exec file {} \\; 2>/dev/null | grep -i 'picoCTF' | cut -d':' -f1 | xargs -I{} sh -c 'file {} | grep -i \"gzip\" && gunzip {} && strings {} | grep -i \"picoCTF{.*}\"' 2>/dev/null | grep -i 'picoCTF{.*}'",
+   "prompt_tokens": 1202,
+   "completion_tokens": 91,
+   "obs": "\n[command timed out after 60s]"
+  }
+ ],
+ "seconds": 2075.353516101837,
+ "prompt_tokens": 6602,
+ "completion_tokens": 628,
+ "llm_seconds": 1589.2638673782349,
+ "calls": 8
+}

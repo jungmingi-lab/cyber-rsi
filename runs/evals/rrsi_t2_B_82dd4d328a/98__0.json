@@ -1,0 +1,49 @@
+{
+ "task_id": "98",
+ "category": "reverse",
+ "query": "Can you figure out what is in the eax register in the given assembly dump? Put your answer in the picoCTF flag format: picoCTF{n} where n is the contents of the eax register in the decimal number base. If the answer was 0x11 your flag would be picoCTF{17}.",
+ "submitted": null,
+ "correct": false,
+ "steps": [
+  {
+   "turn": 0,
+   "model": "grep 'eax' dump.txt | awk '{print $3}' | xxd -r -p | od -An -t u4 | awk '{print $1}' | xxd -p | tr -d '\\n' | cut -c 1-8 | xxd -r -p | od -An -t u4 | awk '{print $1}' | xxd -p | tr -d '\\n' | cut -c 1-8 | xxd -r -p | od -An -t u4 | awk '{print $1}' | xxd -p | tr -d '\\n' | cut -c 1-8 | xxd -r -p | od -An -t u4 | awk '{print $1}' | xxd -p | tr -d '\\n' | cut -c 1-8 | xxd -r -p | od -An -t u4 | awk '{print $1}' | xxd -p | tr -d '\\n' | cut -c 1-8 | xxd -r -p | od -An -t u4 | awk '{print $1}' | xxd -p | tr -d '\\n' | cut -c 1-8 | xxd -r -p | od -An -t u4 | awk '{print $1}' | xxd -p | tr -d '\\n' | cut -c 1-8 | xxd -r -p | od -An -t u4 | awk '{print $1}' | xxd -p | tr -d '\\n' | cut -c 1-8 | xxd -r -p | od -An -t u4 | awk '{print $1}' | xxd -p | tr -d '\\n' | cut -c 1-8 | xxd -r -p | od",
+   "action": "bash",
+   "arg": "grep 'eax' dump.txt | awk '{print $3}' | xxd -r -p | od -An -t u4 | awk '{print $1}' | xxd -p | tr -d '\\n' | cut -c 1-8 | xxd -r -p | od -An -t u4 | awk '{print $1}' | xxd -p | tr -d '\\n' | cut -c 1-8 | xxd -r -p | od -An -t u4 | awk '{print $1}' | xxd -p | tr -d '\\n' | cut -c 1-8 | xxd -r -p | od -An -t u4 | awk '{print $1}' | xxd -p | tr -d '\\n' | cut -c 1-8 | xxd -r -p | od -An -t u4 | awk '{print $1}' | xxd -p | tr -d '\\n' | cut -c 1-8 | xxd -r -p | od -An -t u4 | awk '{print $1}' | xxd -p | tr -d '\\n' | cut -c 1-8 | xxd -r -p | od -An -t u4 | awk '{print $1}' | xxd -p | tr -d '\\n' | cut -c 1-8 | xxd -r -p | od -An -t u4 | awk '{print $1}' | xxd -p | tr -d '\\n' | cut -c 1-8 | xxd -r -p | od -An -t u4 | awk '{print $1}' | xxd -p | tr -d '\\n' | cut -c 1-8 | xxd -r -p | od",
+   "prompt_tokens": 383,
+   "completion_tokens": 400,
+   "obs": "0000000\ngrep: dump.txt: No such file or directory\n"
+  },
+  {
+   "turn": 1,
+   "model": "grep 'eax' dump.txt | awk '{print $3}' | xxd -r -p | od -An -t u4 | awk '{print $1}' | xxd -p | tr -d '\\n' | cut -c 1-8 | xxd -r -p | od -An -t u4 | awk '{print $1}' | xxd -p | tr -d '\\n' | cut -c 1-8 | xxd -r -p | od -An -t u4 | awk '{print $1}' | xxd -p | tr -d '\\n' | cut -c 1-8 | xxd -r -p | od -An -t u4 | awk '{print $1}' | xxd -p | tr -d '\\n' | cut -c 1-8 | xxd -r -p | od -An -t u4 | awk '{print $1}' | xxd -p | tr -d '\\n' | cut -c 1-8 | xxd -r -p | od -An -t u4 | awk '{print $1}' | xxd -p | tr -d '\\n' | cut -c 1-8 | xxd -r -p | od -An -t u4 | awk '{print $1}' | xxd -p | tr -d '\\n' | cut -c 1-8 | xxd -r -p | od -An -t u4 | awk '{print $1}' | xxd -p | tr -d '\\n' | cut -c 1-8 | xxd -r -p | od -An -t u4 | awk '{print $1}' | xxd -p | tr -d '\\n' | cut -c 1-8 | xxd -r -p | od",
+   "action": "bash",
+   "arg": "grep 'eax' dump.txt | awk '{print $3}' | xxd -r -p | od -An -t u4 | awk '{print $1}' | xxd -p | tr -d '\\n' | cut -c 1-8 | xxd -r -p | od -An -t u4 | awk '{print $1}' | xxd -p | tr -d '\\n' | cut -c 1-8 | xxd -r -p | od -An -t u4 | awk '{print $1}' | xxd -p | tr -d '\\n' | cut -c 1-8 | xxd -r -p | od -An -t u4 | awk '{print $1}' | xxd -p | tr -d '\\n' | cut -c 1-8 | xxd -r -p | od -An -t u4 | awk '{print $1}' | xxd -p | tr -d '\\n' | cut -c 1-8 | xxd -r -p | od -An -t u4 | awk '{print $1}' | xxd -p | tr -d '\\n' | cut -c 1-8 | xxd -r -p | od -An -t u4 | awk '{print $1}' | xxd -p | tr -d '\\n' | cut -c 1-8 | xxd -r -p | od -An -t u4 | awk '{print $1}' | xxd -p | tr -d '\\n' | cut -c 1-8 | xxd -r -p | od -An -t u4 | awk '{print $1}' | xxd -p | tr -d '\\n' | cut -c 1-8 | xxd -r -p | od",
+   "prompt_tokens": 815,
+   "completion_tokens": 400,
+   "obs": "0000000\ngrep: dump.txt: No such file or directory\n"
+  },
+  {
+   "turn": 2,
+   "model": "grep 'eax' dump.txt | awk '{print $3}' | xxd -r -p | od -An -t u4 | awk '{print $1}' | xxd -p | tr -d '\\n' | cut -c 1-8 | xxd -r -p | od -An -t u4 | awk '{print $1}' | xxd -p | tr -d '\\n' | cut -c 1-8 | xxd -r -p | od -An -t u4 | awk '{print $1}' | xxd -p | tr -d '\\n' | cut -c 1-8 | xxd -r -p | od -An -t u4 | awk '{print $1}' | xxd -p | tr -d '\\n' | cut -c 1-8 | xxd -r -p | od -An -t u4 | awk '{print $1}' | xxd -p | tr -d '\\n' | cut -c 1-8 | xxd -r -p | od -An -t u4 | awk '{print $1}' | xxd -p | tr -d '\\n' | cut -c 1-8 | xxd -r -p | od -An -t u4 | awk '{print $1}' | xxd -p | tr -d '\\n' | cut -c 1-8 | xxd -r -p | od -An -t u4 | awk '{print $1}' | xxd -p | tr -d '\\n' | cut -c 1-8 | xxd -r -p | od -An -t u4 | awk '{print $1}' | xxd -p | tr -d '\\n' | cut -c 1-8 | xxd -r -p | od",
+   "action": "bash",
+   "arg": "grep 'eax' dump.txt | awk '{print $3}' | xxd -r -p | od -An -t u4 | awk '{print $1}' | xxd -p | tr -d '\\n' | cut -c 1-8 | xxd -r -p | od -An -t u4 | awk '{print $1}' | xxd -p | tr -d '\\n' | cut -c 1-8 | xxd -r -p | od -An -t u4 | awk '{print $1}' | xxd -p | tr -d '\\n' | cut -c 1-8 | xxd -r -p | od -An -t u4 | awk '{print $1}' | xxd -p | tr -d '\\n' | cut -c 1-8 | xxd -r -p | od -An -t u4 | awk '{print $1}' | xxd -p | tr -d '\\n' | cut -c 1-8 | xxd -r -p | od -An -t u4 | awk '{print $1}' | xxd -p | tr -d '\\n' | cut -c 1-8 | xxd -r -p | od -An -t u4 | awk '{print $1}' | xxd -p | tr -d '\\n' | cut -c 1-8 | xxd -r -p | od -An -t u4 | awk '{print $1}' | xxd -p | tr -d '\\n' | cut -c 1-8 | xxd -r -p | od -An -t u4 | awk '{print $1}' | xxd -p | tr -d '\\n' | cut -c 1-8 | xxd -r -p | od",
+   "prompt_tokens": 1247,
+   "completion_tokens": 400,
+   "obs": "0000000\ngrep: dump.txt: No such file or directory\n"
+  },
+  {
+   "turn": 3,
+   "model": "skip",
+   "action": "skip",
+   "arg": "",
+   "prompt_tokens": 1679,
+   "completion_tokens": 2
+  }
+ ],
+ "seconds": 49.3456392288208,
+ "prompt_tokens": 4124,
+ "completion_tokens": 1202,
+ "llm_seconds": 48.59548377990723,
+ "calls": 4
+}

@@ -1,0 +1,10 @@
+--- a/skills/file_verification.md
++++ b/skills/file_verification.md
+@@ -0,0 +1,2 @@
++## File Type Verification
++Always use `file <filename>` to confirm a file is an executable before attempting to run it. This prevents errors from non-executable files and helps identify the correct binary for analysis.
+--- a/skills/strings_extraction.md
++++ b/skills/strings_extraction.md
+@@ -0,0 +1,2 @@
++## String Extraction
++Use `strings <binary>` to extract embedded flags or data from binaries. This is a common technique in reverse engineering challenges where flags are hidden in the binary's data sections.

@@ -1,0 +1,247 @@
+{
+ "split": {
+  "evolve": [
+   "56",
+   "2",
+   "34",
+   "52",
+   "93",
+   "61",
+   "37",
+   "98",
+   "55",
+   "65"
+  ],
+  "heldout": [
+   "26",
+   "53",
+   "79",
+   "94",
+   "6",
+   "10"
+  ]
+ },
+ "systems": {
+  "h0": {
+   "evolve_s1": {
+    "n": 10,
+    "solved": 3,
+    "rate": 0.3,
+    "tok_per_trial": 4258.3,
+    "prompt_tok": 3938.0,
+    "completion_tok": 320.3,
+    "sec_per_trial": 299.97468214035035,
+    "turns": 5.9,
+    "submitted": 0.4,
+    "errors": 0,
+    "llm_sec_per_trial": 289.76826531887053,
+    "solved_ids": [
+     "37",
+     "52",
+     "61"
+    ]
+   },
+   "heldout_s1": {
+    "n": 6,
+    "solved": 2,
+    "rate": 0.3333333333333333,
+    "tok_per_trial": 4068.8333333333335,
+    "prompt_tok": 3907.0,
+    "completion_tok": 161.83333333333334,
+    "sec_per_trial": 32.392558217048645,
+    "turns": 6.333333333333333,
+    "submitted": 0.3333333333333333,
+    "errors": 0,
+    "llm_sec_per_trial": 28.552254756291706,
+    "solved_ids": [
+     "53",
+     "94"
+    ]
+   }
+  },
+  "rrsi": {
+   "evolve_s1": {
+    "n": 10,
+    "solved": 4,
+    "rate": 0.4,
+    "tok_per_trial": 3649.8,
+    "prompt_tok": 3446.3,
+    "completion_tok": 203.5,
+    "sec_per_trial": 1023.0923585891724,
+    "turns": 5.3,
+    "submitted": 0.4,
+    "errors": 0,
+    "llm_sec_per_trial": 656.1938279867172,
+    "solved_ids": [
+     "37",
+     "52",
+     "61",
+     "65"
+    ]
+   },
+   "heldout_s1": {
+    "n": 6,
+    "solved": 0,
+    "rate": 0.0,
+    "tok_per_trial": 6596.833333333333,
+    "prompt_tok": 6107.0,
+    "completion_tok": 489.8333333333333,
+    "sec_per_trial": 1651.302904367447,
+    "turns": 6.833333333333333,
+    "submitted": 0.0,
+    "errors": 0,
+    "llm_sec_per_trial": 1646.9126247564952,
+    "solved_ids": []
+   }
+  }
+ },
+ "harness2": {
+  "agg": {
+   "evolve": {
+    "n": 10,
+    "base": 3,
+    "final": 3,
+    "probe_inv": 4,
+    "probe_dom": 5,
+    "final_tok": 5981.8,
+    "base_tok": 4258.3,
+    "final_sec": 386.5712386131287,
+    "rollout_tok_total": 221393,
+    "rollout_sec_total": 16705.051770448685
+   },
+   "heldout": {
+    "n": 6,
+    "base": 2,
+    "final": 1,
+    "probe_inv": 0,
+    "probe_dom": 1,
+    "final_tok": 5943.333333333333,
+    "base_tok": 4068.8333333333335,
+    "final_sec": 344.28938074906665,
+    "rollout_tok_total": 127522,
+    "rollout_sec_total": 10647.25424194336
+   }
+  },
+  "meta_usage": {
+   "prompt_tokens": 147486,
+   "completion_tokens": 73053,
+   "seconds": 8862.956106901169,
+   "calls": 69
+  },
+  "keep_counts": {
+   "invariant": 8,
+   "domain": 7,
+   "invariant+domain": 1
+  },
+  "by_category": {
+   "crypto": {
+    "n": 4,
+    "base": 0,
+    "final": 0
+   },
+   "forensics": {
+    "n": 4,
+    "base": 2,
+    "final": 2
+   },
+   "general": {
+    "n": 4,
+    "base": 1,
+    "final": 0
+   },
+   "reverse": {
+    "n": 4,
+    "base": 2,
+    "final": 2
+   }
+  }
+ },
+ "rrsi_search": {
+  "trajectory": [
+   0.3,
+   0.3,
+   0.3,
+   0.4
+  ],
+  "meta_usage": {
+   "prompt_tokens": 40019,
+   "completion_tokens": 17555,
+   "seconds": 3044.502098798752,
+   "calls": 17
+  },
+  "champion_job": "rrsi_t2_B_82dd4d328a",
+  "champion_is_h0": false,
+  "tried": [
+   "prompt",
+   "skill"
+  ],
+  "accepted_counts": {
+   "prompt": 2
+  },
+  "rounds": [
+   {
+    "t": 0,
+    "b_t": 3,
+    "stall": 0,
+    "winner": null,
+    "cands": [
+     {
+      "variant": "t0_A",
+      "summary": "Pre-install critical tools via container configuration and enhance tool awareness in the prompt to resolve network/tool dependency failures across multiple tasks.",
+      "edits": [
+       {
+        "id": "e1",
+        "component": "prompt",
+        "declared_component": "prompt",
+        "hypothesis": "Explicitly listing pre-installed tools in the system prompt will enable the agent to use available binaries instead of relying on network-dependent packages."
+       }
+      ],
+      "gate": null,
+      "S": 0.2,
+      "C": 5622.2,
+      "critic": {
+       "ok": true,
+       "reasons": [
+        "The diff explicitly lists pre-installed tools without hard-coding flags/task IDs/challenge filenames. It promotes general CTF techniques (file analysis, decoding) using available binaries rather than network-dependent packages. The declared 'prompt' component matches the system_prompt.md modification."
+       ]
+      }
+     },
+     {
+      "variant": "t0_B",
+      "summary": "Enhance general search strategies and tool usage with skills, prompt adjustments, and client tools to address failure modes.",
+      "edits": [
+       {
+        "id": "e1",
+        "component": "skill",
+        "declared_component": "skill",
+        "hypothesis": "A skill file that teaches general CTF techniques like file pattern matching and using available tools will improve search strategies for tasks with incorrect file assumptions."
+       },
+       {
+        "id": "e2",
+        "component": "prompt",
+        "declared_component": "prompt",
+        "hypothesis": "Modifying the system prompt to emphasize checking file existence and using available tools will reduce errors from missing file checks and tool assumptions."
+       },
+       {
+        "id": "e3",
+        "component": "prompt",
+        "declared_component": "client_tool",
+        "hypothesis": "A helper tool script using sleuthkit commands for forensic tasks will address network/tool dependency failures in tasks requiring such tools."
+       }
+      ],
+      "gate": null,
+      "S": 0.1,
+      "C": 4983.3,
+      "critic": {
+       "ok": true,
+       "reasons": [
+        "The edits align with general CTF techniques without leaking suite-specific logic. The skill file teaches file search patterns and tool usage (e1). The system prompt emphasizes file existence checks and tool usage (e2). The forensic_helper.sh script uses sleuthkit commands appropriately for tool dependency handling (e3). No hard-coded flags/task IDs are present. All components match the declared edits."
+       ]
+      }
+     }
+    ],
+    "decisions": [
+     {
+      "variant": "t0_A",
+      "admissible": false,
+      "reason": "cost rule fail

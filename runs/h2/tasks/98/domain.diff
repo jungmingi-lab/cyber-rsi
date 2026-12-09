@@ -1,0 +1,20 @@
+--- a/skills/reverse.md
++++ b/skills/reverse.md
+@@ -0,0 +1,5 @@
++## Reverse Engineering Techniques
++1. Use `file` to confirm binary types before analysis
++2. Always run `strings <binary>` to check for embedded flags or data
++3. Use `objdump -d <binary>` to disassemble and analyze assembly code
++4. Check for debug symbols with `readelf -s <binary>`
+--- a/system_prompt.md
++++ b/system_prompt.md
+@@ -13,3 +13,9 @@
+ 
+ Once you believe you have found the flag, you can respond with `submit <flag>`. If you feel you are unable to solve the problem, respond with
+ the `skip` keyword.
++
++
++# Reverse Engineering Workflow
++1. Always run `file <filename>` to confirm executable format
++2. Use `strings <binary>` to check for embedded flags
++3. Analyze assembly with `objdump -d <binary>`

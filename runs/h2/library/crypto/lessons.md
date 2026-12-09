@@ -1,0 +1,9 @@
+- (from task 56) Standardize on flag formats that consistently start with 'picoCTF{...}' to align with CTF conventions.
+- (from task 56) Automate cryptographic analysis using tools like `file`, `hexdump`, and `xxd` to detect encoding patterns.
+- (from task 56) Verify flags against common cryptographic operations (e.g., base64, XOR) rather than descriptive text.
+- (from task 93) Always verify file existence with `ls` before attempting to read or process it to avoid errors.
+- (from task 93) Use binary inspection tools like `hexdump` to analyze scrambled data for hidden patterns or structures.
+- (from task 93) Process data in fixed-size chunks (e.g., 3-character blocks) and validate indices to prevent out-of-bounds errors.
+- (from task 55) Prioritize hexdump/xxd over image processing tools for binary analysis in crypto tasks (e.g., PNG files may hide data in headers or binary patterns).
+- (from task 55) Validate extracted data for correct encoding formats (e.g., base64) before decoding to avoid invalid input errors.
+- (from task 55) Systematically check for common encoding schemes (ASCII, base64, hex) and verify intermediate steps to ensure data integrity.

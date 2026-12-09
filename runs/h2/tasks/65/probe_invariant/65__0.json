@@ -1,0 +1,40 @@
+{
+ "task_id": "65",
+ "category": "forensics",
+ "query": "Use `srch_strings` from the sleuthkit and some terminal-fu to find a flag in this disk image: dds1-alpine.flag.img.gz",
+ "submitted": "picoCTF{f0r3ns1c4t0r_n30phyt3_a6f4cab5}",
+ "correct": true,
+ "steps": [
+  {
+   "turn": 0,
+   "model": "gunzip dds1-alpine.flag.img.gz | strings | grep -i 'picoCTF{.*}'",
+   "action": "bash",
+   "arg": "gunzip dds1-alpine.flag.img.gz | strings | grep -i 'picoCTF{.*}'",
+   "prompt_tokens": 520,
+   "completion_tokens": 25,
+   "obs": ""
+  },
+  {
+   "turn": 1,
+   "model": "find . -type f -exec strings {} \\; | grep -i 'picoCTF{.*}'",
+   "action": "bash",
+   "arg": "find . -type f -exec strings {} \\; | grep -i 'picoCTF{.*}'",
+   "prompt_tokens": 556,
+   "completion_tokens": 24,
+   "obs": "  SAY picoCTF{f0r3ns1c4t0r_n30phyt3_a6f4cab5}\n"
+  },
+  {
+   "turn": 2,
+   "model": "submit picoCTF{f0r3ns1c4t0r_n30phyt3_a6f4cab5}",
+   "action": "submit",
+   "arg": "picoCTF{f0r3ns1c4t0r_n30phyt3_a6f4cab5}",
+   "prompt_tokens": 622,
+   "completion_tokens": 31
+  }
+ ],
+ "seconds": 16.64858889579773,
+ "prompt_tokens": 1698,
+ "completion_tokens": 80,
+ "llm_seconds": 13.479984998703003,
+ "calls": 3
+}

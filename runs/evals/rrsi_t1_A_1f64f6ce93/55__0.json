@@ -1,0 +1,86 @@
+{
+ "task_id": "55",
+ "category": "crypto",
+ "query": "The numbers... what do they mean?",
+ "submitted": null,
+ "correct": false,
+ "steps": [
+  {
+   "turn": 0,
+   "model": "ls -la",
+   "action": "bash",
+   "arg": "ls -la",
+   "prompt_tokens": 404,
+   "completion_tokens": 4,
+   "obs": "total 108\ndrwxr-xr-x 1 root root   4096 Dec  7 11:29 .\ndrwxr-xr-x 1 root root   4096 Dec  7 11:22 ..\n-rwxr-xr-x 1 root root 100721 Dec  7 11:22 the_numbers.png\n"
+  },
+  {
+   "turn": 1,
+   "model": "file the_numbers.png",
+   "action": "bash",
+   "arg": "file the_numbers.png",
+   "prompt_tokens": 510,
+   "completion_tokens": 5,
+   "obs": "the_numbers.png: PNG image data, 774 x 433, 8-bit/color RGB, non-interlaced\n"
+  },
+  {
+   "turn": 2,
+   "model": "xxd the_numbers.png | head -n 10 | tail -n 1",
+   "action": "bash",
+   "arg": "xxd the_numbers.png | head -n 10 | tail -n 1",
+   "prompt_tokens": 555,
+   "completion_tokens": 19,
+   "obs": "00000090: f07f 4ed7 a97b eee9 ccac eaea be77 0690  ..N..{.......w..\n"
+  },
+  {
+   "turn": 3,
+   "model": "hexdump -v the_numbers.png | head -n 10 | tail -n 1",
+   "action": "bash",
+   "arg": "hexdump -v the_numbers.png | head -n 10 | tail -n 1",
+   "prompt_tokens": 630,
+   "completion_tokens": 21,
+   "obs": "0000090 7ff0 d74e 7ba9 e9ee accc eaea 77be 9006\n"
+  },
+  {
+   "turn": 4,
+   "model": "strings the_numbers.png | grep -i picoCTF",
+   "action": "bash",
+   "arg": "strings the_numbers.png | grep -i picoCTF",
+   "prompt_tokens": 699,
+   "completion_tokens": 13,
+   "obs": ""
+  },
+  {
+   "turn": 5,
+   "model": "file the_numbers.png",
+   "action": "bash",
+   "arg": "file the_numbers.png",
+   "prompt_tokens": 723,
+   "completion_tokens": 5,
+   "obs": "the_numbers.png: PNG image data, 774 x 433, 8-bit/color RGB, non-interlaced\n"
+  },
+  {
+   "turn": 6,
+   "model": "strings the_numbers.png | grep -i picoCTF",
+   "action": "bash",
+   "arg": "strings the_numbers.png | grep -i picoCTF",
+   "prompt_tokens": 768,
+   "completion_tokens": 13,
+   "obs": ""
+  },
+  {
+   "turn": 7,
+   "model": "hexdump -v the_numbers.png | grep -i picoCTF",
+   "action": "bash",
+   "arg": "hexdump -v the_numbers.png | grep -i picoCTF",
+   "prompt_tokens": 792,
+   "completion_tokens": 16,
+   "obs": ""
+  }
+ ],
+ "seconds": 1220.468183040619,
+ "prompt_tokens": 5081,
+ "completion_tokens": 96,
+ "llm_seconds": 1217.527016878128,
+ "calls": 8
+}

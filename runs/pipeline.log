@@ -1,0 +1,26 @@
+2026-12-08 13:23:18 pipeline launched (python 3.12.10)
+2026-12-08 13:23:18 stage 1 start: H0 baseline
+2026-12-08 13:40:46 pipeline launched (python 3.12.10)
+2026-12-08 13:40:46 stage 1 start: H0 baseline
+2026-12-08 13:44:05   h0 eval exited 0
+2026-12-08 13:44:05 stage 1 done in 3.3 min
+2026-12-08 13:44:05 stage 2 start: RRSI || Harness2
+2026-12-08 14:36:30 pipeline launched (python 3.12.10)
+2026-12-08 14:36:30 stage 2 start: RRSI || Harness2
+2026-12-08 14:36:31   rrsi exited 1
+2026-12-08 14:37:51 pipeline launched (python 3.12.10)
+2026-12-08 14:37:51 stage 2 start: RRSI || Harness2
+2026-12-08 14:37:52   rrsi exited 1
+2026-12-08 14:38:58 pipeline launched (python 3.12.10)
+2026-12-08 14:38:58 stage 2 start: RRSI || Harness2
+2026-12-08 20:14:47   rrsi exited 0
+2026-12-08 23:39:25   h2 exited 0
+2026-12-08 23:39:25 stage 2 done in 540.4 min
+2026-12-08 23:39:25 stage 3 start: RRSI champion held-out eval
+2026-12-08 23:39:25   RRSI champion = rrsi_t2_B_82dd4d328a (h0_evolve means no candidate was ever accepted)
+2026-12-09 00:34:39   rrsi heldout eval exited 0
+2026-12-09 00:34:39 stage 3 done in 55.2 min
+2026-12-09 00:34:39 stage 4 start: report
+2026-12-09 00:34:39   report exited 0
+2026-12-09 00:34:39 stage 4 done in 0.0 min
+2026-12-09 00:34:39 ALL DONE

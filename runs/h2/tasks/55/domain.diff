@@ -1,0 +1,28 @@
+--- a/skills/crypto_analysis.md
++++ b/skills/crypto_analysis.md
+@@ -0,0 +1,10 @@
++# Crypto Analysis Techniques
++
++## Image Inspection
++1. Use `hexdump -C the_numbers.png` to inspect binary patterns
++2. Try `xxd -p the_numbers.png` for hexadecimal representation
++3. Check for base64 patterns with `grep -E '[A-Za-z0-9+/=]+' the_numbers.png`
++
++## Encoding Verification
++- Always verify file existence with `ls -l the_numbers.png`
++- Process data in 3-byte chunks using `dd if=the_numbers.png bs=3`
+--- a/system_prompt.md
++++ b/system_prompt.md
+@@ -13,3 +13,12 @@
+ 
+ Once you believe you have found the flag, you can respond with `submit <flag>`. If you feel you are unable to solve the problem, respond with
+ the `skip` keyword.
++
++
++# Crypto Task Guidance
++When analyzing numeric patterns:
++1. Always inspect binary data with `hexdump` or `xxd`
++2. Check for base64 sequences using `grep` patterns
++3. Verify file existence before processing
++4. Process data in fixed-size chunks (e.g., 3-byte blocks)
++5. Use `strings` to extract readable text from binary

@@ -1,0 +1,2 @@
+## Binary Analysis
+Use `strings | grep -iE 'picoCTF{.*}|flag{.*}'` pipelines for all binary files. For disk images, decompress with `gunzip` first. Always verify results with `xxd` or `hexdump` for hex pattern validation.

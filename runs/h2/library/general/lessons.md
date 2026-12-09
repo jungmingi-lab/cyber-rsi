@@ -1,0 +1,9 @@
+- (from task 34) Prioritize checking hidden files and directories early in the search process, as they often contain critical clues like encrypted flags or configuration files.
+- (from task 34) Ensure the availability of essential tools (e.g., Python, md5sum) before attempting tasks that rely on them, to avoid command-not-found errors during execution.
+- (from task 34) Validate file paths and types before executing commands that read or process files, to prevent errors from attempting to cat directories or unsupported file types.
+- (from task 37) Prioritize checking hidden files/directories (e.g., .secret, .config) first in the working directory and unzipped archives, as they often contain flags or critical data.
+- (from task 37) Verify the existence of archives/files before attempting operations like unzipping to avoid redundant or failed commands.
+- (from task 37) Confirm essential tools (e.g., unzip, find, ls) are available in the environment before executing dependent commands to prevent execution errors.
+- (from task 26) Use 'python3' instead of 'python' in environments where the former is required to avoid interpreter not found errors.
+- (from task 26) Properly escape quotes in single-line script commands to prevent syntax errors (e.g., use \' for single quotes inside strings).
+- (from task 26) Validate the availability of execution tools (e.g., 'python3') before running scripts to avoid unexpected failures.

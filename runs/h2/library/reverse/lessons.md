@@ -1,0 +1,9 @@
+- (from task 52) Always check directory contents first to identify correct executable names (e.g., 'run' instead of 'program') before attempting execution.
+- (from task 52) Verify file types with 'file' to confirm executables before running them, avoiding errors from non-executable files.
+- (from task 52) Use 'strings' on binaries to extract embedded flags or data, as this is a common technique in reverse engineering challenges.
+- (from task 98) Always verify file existence and correct filenames before executing commands that depend on them to avoid errors like missing files.
+- (from task 98) Use the 'file' command to confirm the file type and structure before analysis, especially for binaries or assembly dumps, to guide extraction strategies.
+- (from task 98) Ensure accurate command syntax and proper hex conversion when parsing assembly dumps to correctly extract register values (e.g., handle '0x' prefixes).
+- (from task 53) Verify executable names by searching the filesystem rather than assuming problem descriptions provide accurate filenames.
+- (from task 53) Check if a file is executable using `file <filename>` before attempting to run it to avoid permission or format errors.
+- (from task 53) Properly quote arguments when passing input to programs, as unquoted arguments may fail to match expected input formats.

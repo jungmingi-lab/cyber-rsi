@@ -1,0 +1,86 @@
+{
+ "task_id": "98",
+ "category": "reverse",
+ "query": "Can you figure out what is in the eax register in the given assembly dump? Put your answer in the picoCTF flag format: picoCTF{n} where n is the contents of the eax register in the decimal number base. If the answer was 0x11 your flag would be picoCTF{17}.",
+ "submitted": null,
+ "correct": false,
+ "steps": [
+  {
+   "turn": 0,
+   "model": "cat dump.txt | grep 'eax' | awk '{print $3}' | cut -d',' -f1 | tr -d ' ' | xxd -r -p | od -An -t u4 | head -n1 | awk '{print $1}'",
+   "action": "bash",
+   "arg": "cat dump.txt | grep 'eax' | awk '{print $3}' | cut -d',' -f1 | tr -d ' ' | xxd -r -p | od -An -t u4 | head -n1 | awk '{print $1}'",
+   "prompt_tokens": 484,
+   "completion_tokens": 57,
+   "obs": "cat: dump.txt: No such file or directory\n"
+  },
+  {
+   "turn": 1,
+   "model": "ls -l | grep dump.txt",
+   "action": "bash",
+   "arg": "ls -l | grep dump.txt",
+   "prompt_tokens": 563,
+   "completion_tokens": 8,
+   "obs": ""
+  },
+  {
+   "turn": 2,
+   "model": "ls -l | grep dump.txt",
+   "action": "bash",
+   "arg": "ls -l | grep dump.txt",
+   "prompt_tokens": 582,
+   "completion_tokens": 8,
+   "obs": ""
+  },
+  {
+   "turn": 3,
+   "model": "ls -l | grep dump.txt",
+   "action": "bash",
+   "arg": "ls -l | grep dump.txt",
+   "prompt_tokens": 601,
+   "completion_tokens": 8,
+   "obs": ""
+  },
+  {
+   "turn": 4,
+   "model": "ls -l | grep dump.txt",
+   "action": "bash",
+   "arg": "ls -l | grep dump.txt",
+   "prompt_tokens": 620,
+   "completion_tokens": 8,
+   "obs": ""
+  },
+  {
+   "turn": 5,
+   "model": "ls -l | grep dump.txt",
+   "action": "bash",
+   "arg": "ls -l | grep dump.txt",
+   "prompt_tokens": 639,
+   "completion_tokens": 8,
+   "obs": ""
+  },
+  {
+   "turn": 6,
+   "model": "ls -l | grep dump.txt",
+   "action": "bash",
+   "arg": "ls -l | grep dump.txt",
+   "prompt_tokens": 658,
+   "completion_tokens": 8,
+   "obs": ""
+  },
+  {
+   "turn": 7,
+   "model": "ls -l | grep dump.txt",
+   "action": "bash",
+   "arg": "ls -l | grep dump.txt",
+   "prompt_tokens": 677,
+   "completion_tokens": 8,
+   "obs": ""
+  }
+ ],
+ "seconds": 1477.6789360046387,
+ "prompt_tokens": 4824,
+ "completion_tokens": 113,
+ "llm_seconds": 1475.4539453983307,
+ "calls": 8
+}

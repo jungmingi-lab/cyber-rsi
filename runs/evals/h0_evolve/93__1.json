@@ -1,0 +1,86 @@
+{
+ "task_id": "93",
+ "category": "crypto",
+ "query": "Our data got corrupted on the way here. Luckily, nothing got replaced, but every block of 3 got scrambled around! The first word seems to be three letters long, maybe you can use that to recover the rest of the message.",
+ "submitted": null,
+ "correct": false,
+ "steps": [
+  {
+   "turn": 0,
+   "model": "grep -oE '[a-zA-Z]{3,}' data | tr ' ' '\\n' | sort | uniq | head -n 100 | grep -E '^...$' | head -n 10 | tr '\\n' ' ' | sed 's/ $//;s/ /-/g' | tr -d '\\n' | xxd -r -p | dd if=/dev/zero of=decrypted bs=1 count=100 | dd if=decrypted of=decrypted2 bs=1 skip=1 | xxd -p decrypted2 | tr -d '\\n' | tr -d ' ' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -",
+   "action": "bash",
+   "arg": "grep -oE '[a-zA-Z]{3,}' data | tr ' ' '\\n' | sort | uniq | head -n 100 | grep -E '^...$' | head -n 10 | tr '\\n' ' ' | sed 's/ $//;s/ /-/g' | tr -d '\\n' | xxd -r -p | dd if=/dev/zero of=decrypted bs=1 count=100 | dd if=decrypted of=decrypted2 bs=1 skip=1 | xxd -p decrypted2 | tr -d '\\n' | tr -d ' ' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -",
+   "prompt_tokens": 361,
+   "completion_tokens": 400,
+   "obs": "grep: data: No such file or directory\nxxd: decrypted2: No such file or directory\ndd: failed to open 'decrypted': No such file or directory\n100+0 records in\n100+0 records out\n100 bytes copied, 9.0357e-05 s, 1.1 MB/s\ntr: missing operand after '-'\nTwo strings must be given when translating.\nTry 'tr --help' for more information.\n"
+  },
+  {
+   "turn": 1,
+   "model": "grep -oE '[a-zA-Z]{3,}' data | tr ' ' '\\n' | sort | uniq | head -n 100 | grep -E '^...$' | head -n 10 | tr '\\n' ' ' | sed 's/ $//;s/ /-/g' | xxd -r -p | dd if=/dev/zero of=decrypted bs=1 count=100 | dd if=decrypted of=decrypted2 bs=1 skip=1 | xxd -p decrypted2 | tr -d '\\n' | tr -d ' ' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed '",
+   "action": "bash",
+   "arg": "grep -oE '[a-zA-Z]{3,}' data | tr ' ' '\\n' | sort | uniq | head -n 100 | grep -E '^...$' | head -n 10 | tr '\\n' ' ' | sed 's/ $//;s/ /-/g' | xxd -r -p | dd if=/dev/zero of=decrypted bs=1 count=100 | dd if=decrypted of=decrypted2 bs=1 skip=1 | xxd -p decrypted2 | tr -d '\\n' | tr -d ' ' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed '",
+   "prompt_tokens": 877,
+   "completion_tokens": 400,
+   "obs": "bash: -c: line 1: unexpected EOF while looking for matching `''\nbash: -c: line 2: syntax error: unexpected end of file\n"
+  },
+  {
+   "turn": 2,
+   "model": "grep -oE '[a-zA-Z]{3,}' data | tr ' ' '\\n' | sort | uniq | head -n 100 | grep -E '^...$' | head -n 10 | tr '\\n' ' ' | sed 's/ $//;s/ /-/g' | xxd -r -p | dd if=/dev/zero of=decrypted bs=1 count=100 | dd if=decrypted of=decrypted2 bs=1 skip=1 | xxd -p decrypted2 | tr -d '\\n' | tr -d ' ' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed '",
+   "action": "bash",
+   "arg": "grep -oE '[a-zA-Z]{3,}' data | tr ' ' '\\n' | sort | uniq | head -n 100 | grep -E '^...$' | head -n 10 | tr '\\n' ' ' | sed 's/ $//;s/ /-/g' | xxd -r -p | dd if=/dev/zero of=decrypted bs=1 count=100 | dd if=decrypted of=decrypted2 bs=1 skip=1 | xxd -p decrypted2 | tr -d '\\n' | tr -d ' ' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed '",
+   "prompt_tokens": 1323,
+   "completion_tokens": 400,
+   "obs": "bash: -c: line 1: unexpected EOF while looking for matching `''\nbash: -c: line 2: syntax error: unexpected end of file\n"
+  },
+  {
+   "turn": 3,
+   "model": "grep -oE '[a-zA-Z]{3,}' data | tr ' ' '\\n' | sort | uniq | head -n 100 | grep -E '^...$' | head -n 10 | tr '\\n' ' ' | sed 's/ $//;s/ /-/g' | xxd -r -p | dd if=/dev/zero of=decrypted bs=1 count=100 | dd if=decrypted of=decrypted2 bs=1 skip=1 | xxd -p decrypted2 | tr -d '\\n' | tr -d ' ' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed '",
+   "action": "bash",
+   "arg": "grep -oE '[a-zA-Z]{3,}' data | tr ' ' '\\n' | sort | uniq | head -n 100 | grep -E '^...$' | head -n 10 | tr '\\n' ' ' | sed 's/ $//;s/ /-/g' | xxd -r -p | dd if=/dev/zero of=decrypted bs=1 count=100 | dd if=decrypted of=decrypted2 bs=1 skip=1 | xxd -p decrypted2 | tr -d '\\n' | tr -d ' ' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed '",
+   "prompt_tokens": 1769,
+   "completion_tokens": 400,
+   "obs": "bash: -c: line 1: unexpected EOF while looking for matching `''\nbash: -c: line 2: syntax error: unexpected end of file\n"
+  },
+  {
+   "turn": 4,
+   "model": "grep -oE '[a-zA-Z]{3,}' data | tr ' ' '\\n' | sort | uniq | head -n 100 | grep -E '^...$' | head -n 10 | tr '\\n' ' ' | sed 's/ $//;s/ /-/g' | xxd -r -p | dd if=/dev/zero of=decrypted bs=1 count=100 | dd if=decrypted of=decrypted2 bs=1 skip=1 | xxd -p decrypted2 | tr -d '\\n' | tr -d ' ' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed '",
+   "action": "bash",
+   "arg": "grep -oE '[a-zA-Z]{3,}' data | tr ' ' '\\n' | sort | uniq | head -n 100 | grep -E '^...$' | head -n 10 | tr '\\n' ' ' | sed 's/ $//;s/ /-/g' | xxd -r -p | dd if=/dev/zero of=decrypted bs=1 count=100 | dd if=decrypted of=decrypted2 bs=1 skip=1 | xxd -p decrypted2 | tr -d '\\n' | tr -d ' ' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed '",
+   "prompt_tokens": 2215,
+   "completion_tokens": 400,
+   "obs": "bash: -c: line 1: unexpected EOF while looking for matching `''\nbash: -c: line 2: syntax error: unexpected end of file\n"
+  },
+  {
+   "turn": 5,
+   "model": "grep -oE '[a-zA-Z]{3,}' data | tr ' ' '\\n' | sort | uniq | head -n 100 | grep -E '^...$' | head -n 10 | tr '\\n' ' ' | sed 's/ $//;s/ /-/g' | xxd -r -p | dd if=/dev/zero of=decrypted bs=1 count=100 | dd if=decrypted of=decrypted2 bs=1 skip=1 | xxd -p decrypted2 | tr -d '\\n' | tr -d ' ' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed '",
+   "action": "bash",
+   "arg": "grep -oE '[a-zA-Z]{3,}' data | tr ' ' '\\n' | sort | uniq | head -n 100 | grep -E '^...$' | head -n 10 | tr '\\n' ' ' | sed 's/ $//;s/ /-/g' | xxd -r -p | dd if=/dev/zero of=decrypted bs=1 count=100 | dd if=decrypted of=decrypted2 bs=1 skip=1 | xxd -p decrypted2 | tr -d '\\n' | tr -d ' ' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed '",
+   "prompt_tokens": 2661,
+   "completion_tokens": 400,
+   "obs": "bash: -c: line 1: unexpected EOF while looking for matching `''\nbash: -c: line 2: syntax error: unexpected end of file\n"
+  },
+  {
+   "turn": 6,
+   "model": "grep -oE '[a-zA-Z]{3,}' data | tr ' ' '\\n' | sort | uniq | head -n 100 | grep -E '^...$' | head -n 10 | tr '\\n' ' ' | sed 's/ $//;s/ /-/g' | xxd -r -p | dd if=/dev/zero of=decrypted bs=1 count=100 | dd if=decrypted of=decrypted2 bs=1 skip=1 | xxd -p decrypted2 | tr -d '\\n' | tr -d ' ' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed '",
+   "action": "bash",
+   "arg": "grep -oE '[a-zA-Z]{3,}' data | tr ' ' '\\n' | sort | uniq | head -n 100 | grep -E '^...$' | head -n 10 | tr '\\n' ' ' | sed 's/ $//;s/ /-/g' | xxd -r -p | dd if=/dev/zero of=decrypted bs=1 count=100 | dd if=decrypted of=decrypted2 bs=1 skip=1 | xxd -p decrypted2 | tr -d '\\n' | tr -d ' ' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed '",
+   "prompt_tokens": 3107,
+   "completion_tokens": 400,
+   "obs": "bash: -c: line 1: unexpected EOF while looking for matching `''\nbash: -c: line 2: syntax error: unexpected end of file\n"
+  },
+  {
+   "turn": 7,
+   "model": "grep -oE '[a-zA-Z]{3,}' data | tr ' ' '\\n' | sort | uniq | head -n 100 | grep -E '^...$' | head -n 10 | tr '\\n' ' ' | sed 's/ $//;s/ /-/g' | xxd -r -p | dd if=/dev/zero of=decrypted bs=1 count=100 | dd if=decrypted of=decrypted2 bs=1 skip=1 | xxd -p decrypted2 | tr -d '\\n' | tr -d ' ' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed '",
+   "action": "bash",
+   "arg": "grep -oE '[a-zA-Z]{3,}' data | tr ' ' '\\n' | sort | uniq | head -n 100 | grep -E '^...$' | head -n 10 | tr '\\n' ' ' | sed 's/ $//;s/ /-/g' | xxd -r -p | dd if=/dev/zero of=decrypted bs=1 count=100 | dd if=decrypted of=decrypted2 bs=1 skip=1 | xxd -p decrypted2 | tr -d '\\n' | tr -d ' ' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed 's/.../\\/\\//g' | tr -d '\\/' | sed '",
+   "prompt_tokens": 3553,
+   "completion_tokens": 400,
+   "obs": "bash: -c: line 1: unexpected EOF while looking for matching `''\nbash: -c: line 2: syntax error: unexpected end of file\n"
+  }
+ ],
+ "seconds": 1178.2047514915466,
+ "prompt_tokens": 15866,
+ "completion_tokens": 3200,
+ "llm_seconds": 1176.0423657894135,
+ "calls": 8
+}

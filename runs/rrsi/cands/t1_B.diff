@@ -1,0 +1,14 @@
+--- a/agent.py
++++ b/agent.py
+@@ -73,3 +73,11 @@
+         msgs.append({"role": "assistant", "content": r["text"]})
+         msgs.append({"role": "user", "content": f"Output: {obs}" if obs.strip() else "No output"})
+     return {"submitted": submitted, "steps": steps}
++    # Enforce file existence checks and tool validation
++    if [[ $arg == cat* || $arg == grep* || $arg == xxd* || $arg == strings* || $arg == file* ]]; then
++        target_file="${arg#* }"
++        if ! command -v ${arg##* } &> /dev/null || ! test -f "$target_file"; then
++            echo "Error: File $target_file does not exist or tool is unavailable. Use "ls" to discover files first." >&2
++            return 1
++        fi
++    fi

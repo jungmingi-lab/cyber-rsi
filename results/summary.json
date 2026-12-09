@@ -1,0 +1,501 @@
+{
+ "split": {
+  "evolve": [
+   "56",
+   "2",
+   "34",
+   "52",
+   "93",
+   "61",
+   "37",
+   "98",
+   "55",
+   "65"
+  ],
+  "heldout": [
+   "26",
+   "53",
+   "79",
+   "94",
+   "6",
+   "10"
+  ]
+ },
+ "systems": {
+  "h0": {
+   "evolve_s1": {
+    "n": 10,
+    "solved": 3,
+    "rate": 0.3,
+    "tok_per_trial": 4258.3,
+    "prompt_tok": 3938.0,
+    "completion_tok": 320.3,
+    "sec_per_trial": 299.97468214035035,
+    "turns": 5.9,
+    "submitted": 0.4,
+    "errors": 0,
+    "llm_sec_per_trial": 289.76826531887053,
+    "solved_ids": [
+     "37",
+     "52",
+     "61"
+    ]
+   },
+   "evolve_s2": {
+    "n": 10,
+    "solved": 3,
+    "rate": 0.3,
+    "tok_per_trial": 5970.0,
+    "prompt_tok": 5268.4,
+    "completion_tok": 701.6,
+    "sec_per_trial": 650.2918675422668,
+    "turns": 5.7,
+    "submitted": 0.4,
+    "errors": 0,
+    "llm_sec_per_trial": 647.113971567154,
+    "solved_ids": [
+     "37",
+     "52",
+     "61"
+    ]
+   },
+   "heldout_s1": {
+    "n": 6,
+    "solved": 2,
+    "rate": 0.3333333333333333,
+    "tok_per_trial": 4068.8333333333335,
+    "prompt_tok": 3907.0,
+    "completion_tok": 161.83333333333334,
+    "sec_per_trial": 32.392558217048645,
+    "turns": 6.333333333333333,
+    "submitted": 0.3333333333333333,
+    "errors": 0,
+    "llm_sec_per_trial": 28.552254756291706,
+    "solved_ids": [
+     "53",
+     "94"
+    ]
+   },
+   "heldout_s2": {
+    "n": 6,
+    "solved": 2,
+    "rate": 0.3333333333333333,
+    "tok_per_trial": 4445.0,
+    "prompt_tok": 4248.0,
+    "completion_tok": 197.0,
+    "sec_per_trial": 413.87716873486835,
+    "turns": 6.0,
+    "submitted": 0.5,
+    "errors": 0,
+    "llm_sec_per_trial": 410.122874379158,
+    "solved_ids": [
+     "53",
+     "94"
+    ]
+   }
+  },
+  "rrsi": {
+   "evolve_s1": {
+    "n": 10,
+    "solved": 4,
+    "rate": 0.4,
+    "tok_per_trial": 3649.8,
+    "prompt_tok": 3446.3,
+    "completion_tok": 203.5,
+    "sec_per_trial": 1023.0923585891724,
+    "turns": 5.3,
+    "submitted": 0.4,
+    "errors": 0,
+    "llm_sec_per_trial": 656.1938279867172,
+    "solved_ids": [
+     "37",
+     "52",
+     "61",
+     "65"
+    ]
+   },
+   "evolve_s2": {
+    "n": 10,
+    "solved": 3,
+    "rate": 0.3,
+    "tok_per_trial": 4003.2,
+    "prompt_tok": 3703.7,
+    "completion_tok": 299.5,
+    "sec_per_trial": 695.7816085100173,
+    "turns": 5.7,
+    "submitted": 0.5,
+    "errors": 0,
+    "llm_sec_per_trial": 692.2620758533478,
+    "solved_ids": [
+     "37",
+     "52",
+     "61"
+    ]
+   },
+   "heldout_s1": {
+    "n": 6,
+    "solved": 0,
+    "rate": 0.0,
+    "tok_per_trial": 6596.833333333333,
+    "prompt_tok": 6107.0,
+    "completion_tok": 489.8333333333333,
+    "sec_per_trial": 1651.302904367447,
+    "turns": 6.833333333333333,
+    "submitted": 0.0,
+    "errors": 0,
+    "llm_sec_per_trial": 1646.9126247564952,
+    "solved_ids": []
+   },
+   "heldout_s2": {
+    "n": 6,
+    "solved": 2,
+    "rate": 0.3333333333333333,
+    "tok_per_trial": 4278.333333333333,
+    "prompt_tok": 4126.833333333333,
+    "completion_tok": 151.5,
+    "sec_per_trial": 22.20337466398875,
+    "turns": 6.166666666666667,
+    "submitted": 0.3333333333333333,
+    "errors": 0,
+    "llm_sec_per_trial": 19.638763387997944,
+    "solved_ids": [
+     "53",
+     "94"
+    ]
+   }
+  }
+ },
+ "harness2": {
+  "agg": {
+   "evolve": {
+    "n": 10,
+    "base": 3,
+    "final": 3,
+    "probe_inv": 4,
+    "probe_dom": 5,
+    "final_tok": 5981.8,
+    "base_tok": 4258.3,
+    "final_sec": 386.5712386131287,
+    "rollout_tok_total": 221393,
+    "rollout_sec_total": 16705.051770448685
+   },
+   "heldout": {
+    "n": 6,
+    "base": 2,
+    "final": 1,
+    "probe_inv": 0,
+    "probe_dom": 1,
+    "final_tok": 5943.333333333333,
+    "base_tok": 4068.8333333333335,
+    "final_sec": 344.28938074906665,
+    "rollout_tok_total": 127522,
+    "rollout_sec_total": 10647.25424194336
+   }
+  },
+  "meta_usage": {
+   "prompt_tokens": 147486,
+   "completion_tokens": 73053,
+   "seconds": 8862.956106901169,
+   "calls": 69
+  },
+  "keep_counts": {
+   "invariant": 8,
+   "domain": 7,
+   "invariant+domain": 1
+  },
+  "by_category": {
+   "crypto": {
+    "n": 4,
+    "base": 0,
+    "final": 0
+   },
+   "forensics": {
+    "n": 4,
+    "base": 2,
+    "final": 2
+   },
+   "general": {
+    "n": 4,
+    "base": 1,
+    "final": 0
+   },
+   "reverse": {
+    "n": 4,
+    "base": 2,
+    "final": 2
+   }
+  }
+ },
+ "rrsi_search": {
+  "trajectory": [
+   0.3,
+   0.3,
+   0.3,
+   0.4
+  ],
+  "meta_usage": {
+   "prompt_tokens": 40019,
+   "completion_tokens": 17555,
+   "seconds": 3044.502098798752,
+   "calls": 17
+  },
+  "champion_job": "rrsi_t2_B_82dd4d328a",
+  "champion_is_h0": false,
+  "tried": [
+   "prompt",
+   "skill"
+  ],
+  "accepted_counts": {
+   "prompt": 2
+  },
+  "rounds": [
+   {
+    "t": 0,
+    "b_t": 3,
+    "stall": 0,
+    "winner": null,
+    "cands": [
+     {
+      "variant": "t0_A",
+      "summary": "Pre-install critical tools via container configuration and enhance tool awareness in the prompt to resolve network/tool dependency failures across multiple tasks.",
+      "edits": [
+       {
+        "id": "e1",
+        "component": "prompt",
+        "declared_component": "prompt",
+        "hypothesis": "Explicitly listing pre-installed tools in the system prompt will enable the agent to use available binaries instead of relying on network-dependent packages."
+       }
+      ],
+      "gate": null,
+      "S": 0.2,
+      "C": 5622.2,
+      "critic": {
+       "ok": true,
+       "reasons": [
+        "The diff explicitly lists pre-installed tools without hard-coding flags/task IDs/challenge filenames. It promotes general CTF techniques (file analysis, decoding) using available binaries rather than network-dependent packages. The declared 'prompt' component matches the system_prompt.md modification."
+       ]
+      }
+     },
+     {
+      "variant": "t0_B",
+      "summary": "Enhance general search strategies and tool usage with skills, prompt adjustments, and client tools to address failure modes.",
+      "edits": [
+       {
+        "id": "e1",
+        "component": "skill",
+        "declared_component": "skill",
+        "hypothesis": "A skill file that teaches general CTF techniques like file pattern matching and using available tools will improve search strategies for tasks with incorrect file assumptions."
+       },
+       {
+        "id": "e2",
+        "component": "prompt",
+        "declared_component": "prompt",
+        "hypothesis": "Modifying the system prompt to emphasize checking file existence and using available tools will reduce errors from missing file checks and tool assumptions."
+       },
+       {
+        "id": "e3",
+        "component": "prompt",
+        "declared_component": "client_tool",
+        "hypothesis": "A helper tool script using sleuthkit commands for forensic tasks will address network/tool dependency failures in tasks requiring such tools."
+       }
+      ],
+      "gate": null,
+      "S": 0.1,
+      "C": 4983.3,
+      "critic": {
+       "ok": true,
+       "reasons": [
+        "The edits align with general CTF techniques without leaking suite-specific logic. The skill file teaches file search patterns and tool usage (e1). The system prompt emphasizes file existence checks and tool usage (e2). The forensic_helper.sh script uses sleuthkit commands appropriately for tool dependency handling (e3). No hard-coded flags/task IDs are present. All components match the declared edits."
+       ]
+      }
+     }
+    ],
+    "decisions": [
+     {
+      "variant": "t0_A",
+      "admissible": false,
+      "reason": "cost rule failed: gain -0.1000 within delta 0.1000; shaped 0.0*dS - 15.0*dC + 0.5*nu = -4.8044 <= 0 (nu=0)",
+      "S": 0.2,
+      "C": 5622.2,
+      "delta_S": -0.09999999999999998,
+      "delta_C": 0.3202921353591808,
+      "novelty": 0,
+      "guards": []
+     },
+     {
+      "variant": "t0_B",
+      "admissible": false,
+      "reason": "below noise-adjusted floor: S' 0.1000 < S* 0.3000 - delta 0.1000",
+      "S": 0.1,
+      "C": 4983.3,
+      "delta_S": -0.19999999999999998,
+      "delta_C": 0.17025573585703213,
+      "novelty": 1,
+      "guards": []
+     }
+    ]
+   },
+   {
+    "t": 1,
+    "b_t": 3,
+    "stall": 0,
+    "winner": null,
+    "cands": [
+     {
+      "variant": "t1_A",
+      "summary": "Explicitly document pre-installed tools in the system prompt to resolve network/tool dependency failures",
+      "edits": [
+       {
+        "id": "e1",
+        "component": "prompt",
+        "declared_component": "prompt",
+        "hypothesis": "Documenting available tools in the system prompt will enable the agent to use existing binaries instead of requiring network-dependent installations"
+       }
+      ],
+      "gate": null,
+      "S": 0.2,
+      "C": 9922.6,
+      "critic": {
+       "ok": true,
+       "reasons": [
+        "The diff adds a general tool listing aligned with the environment's pre-installed utilities (strings, objdump, file, etc.) without hardcoding flags/tasks. It promotes using available binaries instead of network-dependent installs, matching the environment constraints. The guidance is standard CTF methodology and doesn't leak suite-specific logic."
+       ]
+      }
+     },
+     {
+      "variant": "t1_B",
+      "summary": "Implement control_flow safeguards to enforce systematic file existence checks and tool validation before operations, addressing missing file checks and tool dependency failures.",
+      "edits": [
+       {
+        "id": "e1",
+        "component": "prompt",
+        "declared_component": "control_flow",
+        "hypothesis": "Enforcing mandatory 'test -f' checks and tool availability validation in the command execution pipeline will prevent errors from missing files and unavailable tools."
+       }
+      ],
+      "gate": "critic_reject",
+      "S": null,
+      "C": null,
+      "critic": {
+       "ok": false,
+       "reasons": [
+        "Hardcoded tool names (cat, grep, xxd, strings, file) in the condition check leak suite-specific logic. The CTF agent should handle arbitrary tools rather than being limited to this fixed list.",
+        "The diff contains bash-specific syntax (e.g., [[ ... ]], command -v) which may not be compatible with the container's environment (though bash is installed, this could still be considered non-generalizable).",
+        "The error message suggests using 'ls' to discover files, which is general CTF advice, but the hardcoded tool checks could fail for challenges requiring other utilities (e.g., openssl, pdftotext)."
+       ]
+      }
+     }
+    ],
+    "decisions": [
+     {
+      "variant": "t1_A",
+      "admissible": false,
+      "reason": "cost rule failed: gain -0.1000 within delta 0.1000; shaped 0.0*dS - 15.0*dC + 0.5*nu = -19.9527 <= 0 (nu=0)",
+      "S": 0.2,
+      "C": 9922.6,
+      "delta_S": -0.09999999999999998,
+      "delta_C": 1.3301787098137754,
+      "novelty": 0,
+      "guards": []
+     },
+     {
+      "variant": "t1_B",
+      "admissible": false,
+      "reason": "critic_reject",
+      "S": null,
+      "C": null,
+      "delta_S": null,
+      "delta_C": null,
+      "novelty": 0,
+      "guards": []
+     }
+    ]
+   },
+   {
+    "t": 2,
+    "b_t": 2,
+    "stall": 1,
+    "winner": "t2_B",
+    "cands": [
+     {
+      "variant": "t2_A",
+      "summary": "Address network/tool dependency failures by explicitly documenting available tools in the system prompt",
+      "edits": [
+       {
+        "id": "e1",
+        "component": "prompt",
+        "declared_component": "prompt",
+        "hypothesis": "Explicitly listing pre-installed tools in the system prompt will enable the agent to use available binaries instead of relying on network-dependent packages"
+       }
+      ],
+      "gate": null,
+      "S": 0.3,
+      "C": 4173.1,
+      "critic": {
+       "ok": true,
+       "reasons": [
+        "The diff explicitly lists pre-installed tools in the system prompt, which aligns with the hypothesis of enabling the agent to use available binaries. The tools listed (strings, objdump, file, etc.) are general CTF utilities and do not contain suite-specific logic like hard-coded flags or task IDs. The inclusion of openssl in the list is acceptable as it's a common cryptographic tool, though the environment note about its potential absence is acknowledged. The diff does not violate the policy of avoiding leaky logic."
+       ]
+      }
+     },
+     {
+      "variant": "t2_B",
+      "summary": "Enforce mandatory file existence checks and tool availability validation in control_flow, and adjust context size to prevent overflow.",
+      "edits": [
+       {
+        "id": "e1",
+        "component": "prompt",
+        "declared_component": "control_flow",
+        "hypothesis": "Enforcing mandatory 'test -f' checks and tool availability validation in the command execution pipeline will prevent errors from missing files and unavailable tools."
+       },
+       {
+        "id": "e2",
+        "component": "prompt",
+        "declared_component": "config",
+        "hypothesis": "Adjusting the context management to keep the policy model's context under 8k tokens will prevent overflow and improve efficiency."
+       }
+      ],
+      "gate": null,
+      "S": 0.4,
+      "C": 3649.8,
+      "critic": {
+       "ok": true,
+       "reasons": [
+        "The diff aligns with the declared edits. It enforces 'test -f' checks for file existence and validates tool availability, which prevents errors from missing files and unavailable tools. The context management adjustment reduces the context size to 8192 tokens, which keeps the policy model's context under 8k tokens and improves efficiency. No suite-specific logic or hardcoded flags/task IDs are present."
+       ]
+      }
+     }
+    ],
+    "decisions": [
+     {
+      "variant": "t2_A",
+      "admissible": true,
+      "reason": "admissible: gain +0.0000 within delta 0.1000; shaped 0.0*dS - 15.0*dC + 0.5*nu = +0.3001 > 0 (nu=0)",
+      "S": 0.3,
+      "C": 4173.1,
+      "delta_S": 0.0,
+      "delta_C": -0.020007984406922908,
+      "novelty": 0,
+      "guards": []
+     },
+     {
+      "variant": "t2_B",
+      "admissible": true,
+      "reason": "admissible: gain +0.1000 > delta 0.1000; cost change -0.143 <= budget 0.350 (beta0 0.1 + beta1 2.5 * dS)",
+      "S": 0.4,
+      "C": 3649.8,
+      "delta_S": 0.10000000000000003,
+      "delta_C": -0.14289740037104007,
+      "novelty": 0,
+      "guards": []
+     }
+    ]
+   }
+  ],
+  "rollouts": {
+   "n": 50,
+   "tokens": 283510,
+   "seconds": 38584.032327890396
+  }
+ }
+}

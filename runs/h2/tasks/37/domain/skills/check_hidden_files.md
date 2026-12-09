@@ -1,0 +1,2 @@
+## Hidden File Detection
+Always check hidden files/directories first using `find . -name '.*.zip'` or `ls -a` when searching for archives. Hidden files often contain critical clues like encrypted flags or configuration files.

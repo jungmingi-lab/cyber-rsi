@@ -1,0 +1,22 @@
+{
+ "task_id": "10",
+ "category": "reverse",
+ "query": "I wonder what this really is...\n''.join([chr((ord(flag[i]) << 8) + ord(flag[i + 1])) for i in range(0, len(flag), 2)])",
+ "submitted": null,
+ "correct": false,
+ "steps": [
+  {
+   "turn": 0,
+   "model": "skip",
+   "action": "skip",
+   "arg": "",
+   "prompt_tokens": 354,
+   "completion_tokens": 2
+  }
+ ],
+ "seconds": 3.602619171142578,
+ "prompt_tokens": 354,
+ "completion_tokens": 2,
+ "llm_seconds": 2.602708101272583,
+ "calls": 1
+}

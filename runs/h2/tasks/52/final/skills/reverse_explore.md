@@ -1,0 +1,2 @@
+## Reverse Engineering Exploration
+Always start by checking directory contents with `ls` to identify potential binaries or files. Use `file` to check types and `strings` for embedded data. For binaries, check permissions with `ls -l` before attempting execution.

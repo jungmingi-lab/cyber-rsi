@@ -1,0 +1,19 @@
+--- a/skills/forensics.md
++++ b/skills/forensics.md
+@@ -0,0 +1,6 @@
++## Forensics Techniques
++1. Use `strings` to extract human-readable text from binary files
++2. Combine `strings` with `grep -i 'picoCTF{...}'` for targeted flag detection
++3. Check for common CTF patterns like `picoCTF{...}` using case-insensitive matching
++4. Use `file` to identify binary file types and potential hidden data
++5. Employ `hexdump` or `xxd` for manual pattern inspection when automated tools are unavailable
+--- a/system_prompt.md
++++ b/system_prompt.md
+@@ -13,3 +13,7 @@
+ 
+ Once you believe you have found the flag, you can respond with `submit <flag>`. If you feel you are unable to solve the problem, respond with
+ the `skip` keyword.
++
++
++# Flag Detection Guidance
++Always search for common CTF flag formats (e.g., `picoCTF{...}`) using `grep -i` when analyzing files. Prefer pipeline operations (e.g., `strings <file> | grep`) to minimize intermediate steps and reduce error risk.

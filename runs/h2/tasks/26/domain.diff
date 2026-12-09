@@ -1,0 +1,20 @@
+--- a/skills/ctf_hidden_files.md
++++ b/skills/ctf_hidden_files.md
+@@ -0,0 +1,5 @@
++## Hidden File Search
++1. Use `find . -name '.*'` to locate hidden files/directories.
++2. Check common names like .flag, .secret, .config, .ctf.
++3. Validate file existence before reading (e.g., `test -f`).
++4. Use `strings` or `xxd` on binary files if needed.
+--- a/system_prompt.md
++++ b/system_prompt.md
+@@ -13,3 +13,9 @@
+ 
+ Once you believe you have found the flag, you can respond with `submit <flag>`. If you feel you are unable to solve the problem, respond with
+ the `skip` keyword.
++
++
++# CTF Guidance
++- Always check hidden files/directories first (e.g., .flag, .secret).
++- Verify tool availability (e.g., `which find`) before using commands.
++- Validate file existence with `test -f` before reading.

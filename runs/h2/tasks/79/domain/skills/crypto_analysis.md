@@ -1,0 +1,2 @@
+## Cryptographic Binary Analysis
+Use `hexdump -C` or `xxd` to inspect encrypted data for hidden patterns. Look for repeated sequences, base64-like structures, or RSA-specific headers in binary outputs.

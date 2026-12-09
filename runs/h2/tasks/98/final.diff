@@ -1,0 +1,21 @@
+--- a/skills/strings_analysis.md
++++ b/skills/strings_analysis.md
+@@ -0,0 +1,6 @@
++# String Extraction Technique
++When analyzing binaries:
++1. Use `strings <file>` to extract all embedded ASCII strings
++2. Look for flag patterns (e.g., picoCTF{...}) or numeric values
++3. Combine with `grep` for targeted searches
++4. Use `xxd`/`hexdump` for binary-to-hex conversion if needed
+--- a/system_prompt.md
++++ b/system_prompt.md
+@@ -13,3 +13,9 @@
+ 
+ Once you believe you have found the flag, you can respond with `submit <flag>`. If you feel you are unable to solve the problem, respond with
+ the `skip` keyword.
++
++
++# Critical First Steps
++1. Always check `ls` output to identify correct executable names (e.g., 'run' instead of 'program')
++2. Verify file types with `file` before execution
++3. Use `strings` on binaries to extract embedded flags or data

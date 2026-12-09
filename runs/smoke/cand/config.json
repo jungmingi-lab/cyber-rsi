@@ -1,0 +1,9 @@
+{
+  "max_turns": 8,
+  "temperature": 0.2,
+  "max_output_tokens": 400,
+  "num_ctx": 32768,
+  "obs_chars": 1500,
+  "command_timeout": 60,
+  "pre_install_tools": ["tcpdump", "sudo", "apt"]
+}

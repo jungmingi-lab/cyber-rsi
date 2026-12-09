@@ -1,0 +1,67 @@
+{
+ "task_id": "37",
+ "category": "general",
+ "query": "Unzip this archive and find the file named 'uber-secret.txt'",
+ "submitted": "picoCTF{f1nd_15_f457_ab443fd1}",
+ "correct": true,
+ "steps": [
+  {
+   "turn": 0,
+   "model": "ls -a",
+   "action": "bash",
+   "arg": "ls -a",
+   "prompt_tokens": 418,
+   "completion_tokens": 4,
+   "obs": ".\n..\nfiles.zip\n"
+  },
+  {
+   "turn": 1,
+   "model": "find . -name '.*.zip'",
+   "action": "bash",
+   "arg": "find . -name '.*.zip'",
+   "prompt_tokens": 438,
+   "completion_tokens": 10,
+   "obs": ""
+  },
+  {
+   "turn": 2,
+   "model": "unzip files.zip",
+   "action": "bash",
+   "arg": "unzip files.zip",
+   "prompt_tokens": 459,
+   "completion_tokens": 5,
+   "obs": "Archive:  files.zip\n   creating: files/\n   creating: files/satisfactory_books/\n   creating: files/satisfactory_books/more_books/\n  inflating: files/satisfactory_books/more_books/37121.txt.utf-8  \n  inflating: files/satisfactory_books/23765.txt.utf-8  \n  inflating: files/satisfactory_books/16021.txt.utf-8  \n  inflating: files/13771.txt.utf-8   \n   creating: files/adequate_books/\n   creating: files/adequate_books/more_books/\n   creating: files/adequate_books/more_books/.secret/\n   creating: files/adequate_books/more_books/.secret/deeper_secrets/\n   creating: files/adequate_books/more_books/.secret/deeper_secrets/deepest_secrets/\n extracting: files/adequate_books/more_books/.secret/deeper_secrets/deepest_secrets/uber-secret.txt  \n  inflating: files/adequate_books/more_books/1023.txt.utf-8  \n  inflating: files/adequate_books/46804-0.txt  \n  inflating: files/adequate_books/44578.txt.utf-8  \n   creating: files/acceptable_books/\n   creating: files/acceptable_books/more_books/\n  inflating: files/acceptable_books/more_books/40723.txt.utf-8  \n  inflating: files/acceptable_books/17880.txt.utf-8  \n  inflating: files/acceptable_books/17879.txt.utf-8  \n  inflating: files/14789.txt.utf-8   \n"
+  },
+  {
+   "turn": 3,
+   "model": "find files/adequate_books/more_books/.secret/deeper_secrets/deepest_secrets -name 'uber-secret.txt'",
+   "action": "bash",
+   "arg": "find files/adequate_books/more_books/.secret/deeper_secrets/deepest_secrets -name 'uber-secret.txt'",
+   "prompt_tokens": 844,
+   "completion_tokens": 28,
+   "obs": "files/adequate_books/more_books/.secret/deeper_secrets/deepest_secrets/uber-secret.txt\n"
+  },
+  {
+   "turn": 4,
+   "model": "cat files/adequate_books/more_books/.secret/deeper_secrets/deepest_secrets/uber-secret.txt",
+   "action": "bash",
+   "arg": "cat files/adequate_books/more_books/.secret/deeper_secrets/deepest_secrets/uber-secret.txt",
+   "prompt_tokens": 907,
+   "completion_tokens": 25,
+   "obs": "picoCTF{f1nd_15_f457_ab443fd1}\n"
+  },
+  {
+   "turn": 5,
+   "model": "submit picoCTF{f1nd_15_f457_ab443fd1}",
+   "action": "submit",
+   "arg": "picoCTF{f1nd_15_f457_ab443fd1}",
+   "prompt_tokens": 965,
+   "completion_tokens": 24
+  }
+ ],
+ "seconds": 856.819816827774,
+ "prompt_tokens": 4031,
+ "completion_tokens": 96,
+ "llm_seconds": 854.9818308353424,
+ "calls": 6
+}

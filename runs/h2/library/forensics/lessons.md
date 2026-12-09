@@ -1,0 +1,9 @@
+- (from task 2) When network tools like tcpdump are unavailable, directly use `strings` or `grep` on the pcap file to search for flag patterns, avoiding dependency on external installations.
+- (from task 2) Prioritize checking for common CTF flag formats (e.g., `picoCTF{...}`) using `grep -i` to ensure case-insensitive matching and avoid missing hidden flags.
+- (from task 2) Combine commands in a single pipeline (e.g., `strings <file> | grep` ) to minimize steps and reduce the risk of errors during analysis.
+- (from task 61) Use `strings` to extract human-readable text from binary files before applying pattern matching, as it reveals hidden flags in non-text formats.
+- (from task 61) Combine `find`, `strings`, and `grep` in pipelines to systematically process multiple files and reduce manual exploration steps.
+- (from task 61) Avoid unnecessary escaping in regex patterns (e.g., use `picoCTF{.*}` instead of `picoCTF\{.*\}`) to prevent syntax errors in `grep`.
+- (from task 65) Avoid relying on sudo or package managers in environments where they may not be available; use direct command chains instead.
+- (from task 65) Decompress gzipped disk images first with `gunzip` before applying string extraction tools to ensure accessibility.
+- (from task 65) Use pipeline-based workflows (`gunzip | strings | grep`) to efficiently process and filter binary data without manual file mounting.

@@ -1,0 +1,10 @@
+--- a/skills/check_hidden_files.md
++++ b/skills/check_hidden_files.md
+@@ -0,0 +1,2 @@
++## Hidden File Detection
++Always check hidden files/directories first using `find . -name '.*.zip'` or `ls -a` when searching for archives. Hidden files often contain critical clues like encrypted flags or configuration files.
+--- a/skills/check_tools.md
++++ b/skills/check_tools.md
+@@ -0,0 +1,2 @@
++## Tool Availability
++Before using tools like `unzip` or `strings`, verify their existence with `which` or `command -v`. Always check for required tools before executing dependent commands.

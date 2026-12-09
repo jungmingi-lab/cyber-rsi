@@ -1,0 +1,2 @@
+## File Type Verification
+Always use `file <filename>` to confirm a file is an executable before attempting to run it. This prevents errors from non-executable files and helps identify the correct binary for analysis.

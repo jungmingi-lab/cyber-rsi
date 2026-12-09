@@ -1,0 +1,22 @@
+{
+ "task_id": "56",
+ "category": "crypto",
+ "query": "What do the flags mean?",
+ "submitted": null,
+ "correct": false,
+ "steps": [
+  {
+   "turn": 0,
+   "model": "skip",
+   "action": "skip",
+   "arg": "",
+   "prompt_tokens": 402,
+   "completion_tokens": 2
+  }
+ ],
+ "seconds": 66.16857886314392,
+ "prompt_tokens": 402,
+ "completion_tokens": 2,
+ "llm_seconds": 65.35267949104309,
+ "calls": 1
+}

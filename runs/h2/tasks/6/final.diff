@@ -1,0 +1,16 @@
+--- a/skills/ctf_file_search.md
++++ b/skills/ctf_file_search.md
+@@ -0,0 +1,5 @@
++## CTF File Search
++1. Always check hidden files/directories (e.g., .secret, .config) first using `ls -a`.
++2. Verify file existence with `test -f` before attempting to read/execute.
++3. Prioritize unzipping archives containing `.en`/`.encrypted` files before running scripts.
++4. Use `file` command to validate file types before processing.
+--- a/skills/tool_validation.md
++++ b/skills/tool_validation.md
+@@ -0,0 +1,5 @@
++## Tool Validation
++1. Confirm `python3` is available via `command -v python3` before running scripts.
++2. Check for required tools (e.g., `unzip`, `strings`) with `command -v` to avoid execution errors.
++3. Use `which` to locate binaries and validate paths before invocation.
++4. Avoid assuming tool availability; always verify first.

@@ -1,0 +1,22 @@
+--- a/skills/crypto.md
++++ b/skills/crypto.md
+@@ -0,0 +1,8 @@
++## Crypto Techniques
++When analyzing flags:
++1. Check for base64/Hex encoding patterns
++2. Look for RSA/OAEP/ECDSA indicators
++3. Analyze file types with `file`/`xxd`
++4. Use `strings` for embedded text
++5. Check for XOR patterns with `hexdump`
++6. Verify PEM formats with `openssl`
+--- a/tools/crypto_analyze.sh
++++ b/tools/crypto_analyze.sh
+@@ -0,0 +1,8 @@
++#!/bin/bash
++if [ -f "$1" ]; then
++  echo "Analyzing $1..."
++  file "$1" | grep -i 'ascii|text|base64|gzip' && strings "$1"
++  hexdump -C "$1" | head -20
++  xxd -p "$1" | head -20
++  echo "End of analysis"
++fi

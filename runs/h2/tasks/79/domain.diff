@@ -1,0 +1,10 @@
+--- a/skills/crypto_analysis.md
++++ b/skills/crypto_analysis.md
+@@ -0,0 +1,2 @@
++## Cryptographic Binary Analysis
++Use `hexdump -C` or `xxd` to inspect encrypted data for hidden patterns. Look for repeated sequences, base64-like structures, or RSA-specific headers in binary outputs.
+--- a/skills/file_check.md
++++ b/skills/file_check.md
+@@ -0,0 +1,2 @@
++## File Existence Verification
++Always run `ls -la` to confirm file presence before attempting to read or process it. If a file is missing, the task may involve locating it or re-examining available files.
