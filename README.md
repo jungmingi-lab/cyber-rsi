@@ -58,3 +58,7 @@ Ollama(`qwen3:8b`, `OLLAMA_URL` 기본 `http://localhost:11434`)와 Docker가 �
 재개 시 다른 하네스의 캐시 결과 재사용(→ 후보 잡 이름에 하네스 해시), 비용 C 정의(공식 aggregate로 교체),
 컴포넌트 태그 미검증(→ 공식 normalize), Windows CRLF로 /tools 스크립트 실행 불가, 실패한 메타 호출 토큰 누락,
 컴포저 출력 검증, Harness² 재개 시 자기 교훈 읽기, 단계 실패에도 완료 표시 등.
+
+## 라이선스
+
+이 저장소의 코드와 기록은 MIT 라이선스입니다(`LICENSE`). InterCode-CTF 문제 데이터와 공식 RRSI 코드는 포함하지 않으며, 각 저장소의 라이선스를 따릅니다.
